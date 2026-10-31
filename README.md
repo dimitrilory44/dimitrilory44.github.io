@@ -34,7 +34,7 @@ La seule ressource externe est Google Fonts, avec des polices de repli système.
 - **Bouton retour en haut** avec anneau de progression de lecture, et une version terminal en mode développeur (commande et barre de progression ASCII)
 - **CV et dossier de compétences** en PDF, hébergés sur le site : le CV dès l'en-tête, les deux documents dans la section contact et via la commande `cv` du terminal
 - **Contact adapté à l'appareil** : bouton *Copier* pour l'e-mail sur ordinateur, boutons *Écrire* (mailto) et *Appeler* sur mobile
-- **Démo en ligne** du projet Streaming Explorer, proposée sur ordinateur (un message la remplace sur mobile)
+- **Démo en ligne** du projet Streaming Explorer, sur ordinateur comme sur mobile
 - **Thème clair / sombre** automatique selon les préférences du système (variables CSS)
 - **Documentation d'API simulée** : réponses JSON colorées, commandes `curl`, bouton *Try it out*
 - **Terminal** avec historique (↑ / ↓) et autocomplétion (Tab)
