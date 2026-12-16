@@ -288,15 +288,23 @@ function offerSummary(r) {
   return `${total} compétence${s(total)} reconnue${s(total)} dans l'offre : ${parts.join(", ")}.`;
 }
 
+// « Java (chez Kereis) » ; une précision déjà entre parenthèses est complétée plutôt que doublée
+const PROOF_PLACE = { competences: "section Compétences", taskmanager: "projet Task Manager" };
+function withProof({ label, source }) {
+  const place = PROOF_PLACE[source] || `chez ${SOURCES[source].label}`;
+  return label.endsWith(")") ? `${label.slice(0, -1)}, ${place})` : `${label} (${place})`;
+}
+
 // Version texte du bilan, à transmettre par e-mail ou messagerie
 function offerReport(r) {
   return [
     "Dimitri Lory · comparaison avec votre offre",
     offerSummary(r),
-    r.strong.length && `Déjà pratiqué : ${r.strong.map((x) => `${x.label} → ${SOURCES[x.source].label}`).join(", ")}`,
+    r.strong.length && `Déjà pratiqué : ${r.strong.map(withProof).join(", ")}`,
     r.learning.length && `En cours de formation : ${r.learning.join(", ")}`,
     r.missing.length && `Non mentionné sur le site : ${r.missing.join(", ")}`,
     "Comparaison automatique par mots-clés, à confirmer en entretien.",
+    "Disponible à l'été 2027 · lorydim44@gmail.com",
     "https://dimitrilory44.github.io",
   ].filter(Boolean).join("\n");
 }
