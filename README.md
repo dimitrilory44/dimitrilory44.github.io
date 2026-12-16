@@ -1,6 +1,6 @@
 # Portfolio · Dimitri Lory
 
-Portfolio de **Dimitri Lory, développeur Full Stack Java** (Spring Boot · Angular · Vue.js) basé à Nantes.
+Portfolio de **Dimitri Lory, développeur Full Stack Java** (Spring Boot · Angular · Vue.js) basé à Nantes, en formation **AI Engineer** chez OpenClassrooms.
 Un seul site, deux lectures : une version claire pour les recruteurs, et un **mode développeur** pour les profils techniques.
 
 🔗 **En ligne :** https://dimitrilory44.github.io

@@ -3,14 +3,14 @@
 // Données du profil : source unique pour l'API et le terminal
 const PROFILE = {
   name: "Dimitri Lory",
-  title: "Développeur Full Stack Java",
+  title: "Développeur Full Stack Java, en formation AI Engineer",
   location: "Nantes (44)",
   experienceYears: "5+",
   stack: ["Spring Boot", "Angular", "Vue.js"],
   architecture: "microservices",
   languages: { fr: "natif", en: "technique" },
   openToWork: true,
-  availability: { from: "immédiatement", contract: "CDI", workMode: "hybride", area: "Nantes et alentours" },
+  availability: { from: "été 2027", contract: "CDI", workMode: "hybride", area: "Nantes et alentours" },
   target: "éditeurs de logiciel",
   nextStep: "intégrer l'IA dans les applications métier",
 };
@@ -57,6 +57,7 @@ const PROJECTS = [
 ];
 
 const EDUCATION = [
+  { year: 2026, title: "AI Engineer", school: "OpenClassrooms", status: "IN_PROGRESS", expectedEnd: "été 2027" },
   { year: 2021, title: "Formation développeur web", school: "OpenClassrooms" },
   { year: 2019, title: "Certification Java / JEE", school: "M2i Nantes" },
   { year: 2018, title: "Développeur informatique", school: "CESI" },
@@ -76,7 +77,7 @@ const CONTACT = {
 const GROUPS = [
   { tag: "profile-controller", desc: "Qui je suis", ops: [
     { method: "get", path: "/api/v1/profile", summary: "Profil en bref", open: true, body: PROFILE },
-    { method: "get", path: "/actuator/health", summary: "Disponibilité", body: { status: "UP", components: { availability: { status: "UP", details: { from: "immédiatement", contract: "CDI", workMode: "hybride", mobility: "Nantes et alentours" } }, motivation: { status: "UP" }, coffee: { status: "UP", level: 0.82 } } } },
+    { method: "get", path: "/actuator/health", summary: "Disponibilité", body: { status: "UP", components: { availability: { status: "UP", details: { from: "été 2027", contract: "CDI", workMode: "hybride", mobility: "Nantes et alentours" } }, motivation: { status: "UP" }, coffee: { status: "UP", level: 0.82 } } } },
   ]},
   { tag: "career-controller", desc: "Parcours et compétences", ops: [
     { method: "get", path: "/api/v1/experiences", summary: "Expériences professionnelles", open: true, body: EXPERIENCES },
@@ -88,7 +89,7 @@ const GROUPS = [
   ]},
   { tag: "hiring-controller", desc: "Pour me recruter", ops: [
     { method: "post", path: "/api/v1/hire", summary: "Proposer un poste", status: 201,
-      request: { company: "VotreEditeur", role: "Développeur Full Stack Java", location: "Nantes" },
+      request: { company: "VotreEditeur", role: "Développeur Full Stack Java et IA", location: "Nantes" },
       body: { status: "CREATED", message: "Merci ! Contactez-moi directement :", contact: CONTACT } },
   ]},
 ];
@@ -218,12 +219,12 @@ const COMMANDS = {
     [`${PROFILE.name} — ${PROFILE.title}`, "ok"],
     [`${PROFILE.experienceYears} ans d'expérience · ${PROFILE.stack.join(" · ")} · ${PROFILE.location}`, "out"],
     [`Cible : ${PROFILE.target}. Prochaine étape : ${PROFILE.nextStep}.`, "out"],
-    [`Disponible ${PROFILE.availability.from} · ${PROFILE.availability.contract} · ${PROFILE.availability.workMode} · ${PROFILE.availability.area}`, "ok"],
+    [`Disponibilité : ${PROFILE.availability.from} · ${PROFILE.availability.contract} · ${PROFILE.availability.workMode} · ${PROFILE.availability.area}`, "ok"],
   ],
   skills: () => Object.entries(SKILLS).map(([k, v]) => [`${k.padEnd(9)} ${v.join(", ")}`, "out"]),
   experience: () => EXPERIENCES.map((x) => [`${x.from} → ${x.to}  ${x.role} @ ${x.company}`, "out"]),
   projects: () => PROJECTS.flatMap((p) => [[`● ${p.name} [${p.status}]`, "ok"], [`  ${p.description}`, "out"]]),
-  education: () => EDUCATION.map((e) => [`${e.year}  ${e.title} — ${e.school}`, "out"]),
+  education: () => EDUCATION.map((e) => [`${e.year}  ${e.title} — ${e.school}${e.expectedEnd ? ` (en cours, fin visée : ${e.expectedEnd})` : ""}`, "out"]),
   contact: () => [
     [`email     ${CONTACT.email}`, "out"],
     [`phone     ${CONTACT.phone}`, "out"],
