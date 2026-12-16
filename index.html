@@ -32,6 +32,7 @@
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="dev.css">
+  <link rel="stylesheet" href="assistant.css">
 </head>
 
 <body>
@@ -451,7 +452,7 @@
         <p class="eyebrow">Projets personnels</p>
         <h2>Ce que je construis en dehors des missions</h2>
         <div class="projects">
-          <article class="project project-wide">
+          <article class="project project-wide" id="projet-streaming">
             <div class="mock mock-stream" aria-hidden="true">
               <img src="img/work.jpg" width="1200" height="597" loading="lazy" decoding="async" alt="Capture de Streaming Explorer : catalogue de séries filtré par service de streaming" />
             </div>
@@ -478,6 +479,33 @@
                 <a class="link-arrow" href="https://claude.ai/artifact/Q8K9Exgwpmx15pAPsj4jSf" target="_blank" rel="noopener" title="Démo hébergée sur claude.ai, avec des données d'exemple">Tester la démo</a>
                 <a class="link-arrow" href="https://github.com/dimitrilory44/streaming-app" target="_blank"
                   rel="noopener">Voir sur GitHub</a>
+              </div>
+            </div>
+          </article>
+          <article class="project project-wide" id="projet-assistant">
+            <div class="mock mock-chat" aria-hidden="true">
+              <span class="mc-user">A-t-il travaillé sur des microservices ?</span>
+              <span>Oui : chez Leasecom, il a participé à une refonte en 10 microservices.</span>
+              <span class="mc-source">Source : Leasecom</span>
+            </div>
+            <div class="project-body">
+              <span class="status status-wip">En cours</span>
+              <h3>Assistant IA du portfolio</h3>
+              <p>Interroger mon parcours en langage naturel, avec la source de chaque réponse.</p>
+              <ul class="project-points">
+                <li>Déjà là : une démo de l'interface, avec des réponses écrites à l'avance, des sources cliquables et la
+                  comparaison d'une offre à mon profil.</li>
+                <li>À venir : un vrai modèle de langage derrière un backend Spring Boot / Spring AI, des garde-fous et
+                  des tests sur la qualité des réponses.</li>
+                <li>Démo développée en pilotant Claude Code en agent.</li>
+              </ul>
+              <ul class="tags tags-small">
+                <li>JavaScript</li>
+                <li>Claude Code</li>
+                <li>Spring AI (prévu)</li>
+              </ul>
+              <div class="project-links">
+                <button class="btn btn-small" type="button" data-open-assistant hidden>Essayer la démo</button>
               </div>
             </div>
           </article>
@@ -535,6 +563,7 @@
           <h2>Un poste de développeur Java et IA à pourvoir ?</h2>
           <p class="contact-lead">Disponible à l'été 2027, à la fin de ma formation AI Engineer, pour un CDI à Nantes et
             alentours, en hybride. Parlons-en dès maintenant : je réponds rapidement par e-mail ou par téléphone.</p>
+          <button class="btn" type="button" data-open-offer hidden>Comparer votre offre à mon profil</button>
         </div>
         <div class="contact-box">
           <div class="contact-row">
@@ -652,6 +681,7 @@
             <button type="button" data-cmd="projects">projects</button>
             <button type="button" data-cmd="contact">contact</button>
             <button type="button" data-cmd="cv">cv</button>
+            <button type="button" data-cmd="ask où en est-il avec l'IA ?">ask</button>
             <button type="button" data-cmd="sudo hire dimitri">sudo hire dimitri</button>
           </div>
         </div>
@@ -670,6 +700,7 @@
     </button>
   </div>
   <div class="mode-flash" aria-hidden="true"></div>
+  <script src="assistant.js"></script>
   <script src="dev.js"></script>
   <script src="script.js"></script>
 </body>

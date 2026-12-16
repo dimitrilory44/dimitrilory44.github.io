@@ -21,7 +21,7 @@ La bascule se fait par un interrupteur dans la navigation. L'ancre `#dev` permet
 
 **HTML, CSS et JavaScript, sans framework ni étape de build.**
 
-C'est un choix volontaire : le site est statique, sans état à gérer ni données à synchroniser, donc un framework comme Angular n'apporterait que du poids et une chaîne de build. Le code tient en cinq fichiers, et le dépôt se déploie tel quel sur GitHub Pages.
+C'est un choix volontaire : le site est statique, sans état à gérer ni données à synchroniser, donc un framework comme Angular n'apporterait que du poids et une chaîne de build. Le code tient en sept fichiers, et le dépôt se déploie tel quel sur GitHub Pages.
 
 La seule ressource externe est Google Fonts, avec des polices de repli système.
 
@@ -37,6 +37,7 @@ La seule ressource externe est Google Fonts, avec des polices de repli système.
 - **Démo en ligne** du projet Streaming Explorer, sur ordinateur comme sur mobile
 - **Thème clair / sombre** automatique selon les préférences du système (variables CSS)
 - **Documentation d'API simulée** : réponses JSON colorées, commandes `curl`, bouton *Try it out*
+- **Assistant (démo)** : réponses écrites à l'avance avec sources cliquables, comparaison d'une offre au profil, commande `ask` dans le terminal ; version IA (Spring Boot / Spring AI) en préparation
 - **Terminal** avec historique (↑ / ↓) et autocomplétion (Tab)
 - **Mise en page responsive**, du mobile à l'écran large
 
@@ -54,6 +55,7 @@ index.html   Structure des deux modes
 style.css    Version classique et interrupteur de mode
 script.js    Animations, bascule de mode, retour en haut
 dev.css      Styles du mode développeur, isolés sous #dev
+assistant.js, assistant.css   Assistant (démo), sans appel à un modèle
 dev.js       API simulée, logs de démarrage et terminal
 img/         Images du site et image d'aperçu de partage (og-image.png)
 favicon.svg, apple-touch-icon.png   Icônes du site

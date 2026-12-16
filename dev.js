@@ -52,6 +52,8 @@ const EXPERIENCES = [
 const PROJECTS = [
   { name: "streaming-explorer", status: "IN_PROGRESS", stack: ["Angular 21", "Signals", "Angular Material", "TMDB API", "Vitest", "Claude Code"],
     description: "Films et séries filtrés selon vos plateformes de streaming : SPA Angular 21 « frontend only » branchée sur l'API TMDB. Architecture et choix techniques de ma main, Claude Code en appui (implémentation, tests, documentation). Bientôt : backend Spring Boot et recherche en langage naturel par IA." },
+  { name: "portfolio-assistant", status: "IN_PROGRESS", stack: ["JavaScript", "Claude Code"],
+    description: "Assistant qui répond sur mon parcours en citant ses sources. Aujourd'hui : une démo aux réponses écrites à l'avance (commande ask). À venir : un vrai modèle de langage derrière un backend Spring Boot / Spring AI." },
   { name: "portfolio", status: "LIVE", stack: ["HTML", "CSS", "JavaScript", "Claude Code"],
     description: "Ce site, mode dev compris : développé en pilotant Claude Code en agent. Je cadre et découpe le besoin, l'agent implémente, je relis et valide chaque changement." },
 ];
@@ -212,6 +214,7 @@ const COMMANDS = {
     ["  education     ma formation", "out"],
     ["  contact       me joindre", "out"],
     ["  cv            mon CV et mon dossier de compétences (PDF)", "out"],
+    ["  ask <question> interroger l'assistant (démo)", "out"],
     ["  clear         effacer le terminal", "out"],
     ["  …et peut-être une commande cachée avec sudo.", "out"],
   ],
@@ -241,6 +244,7 @@ const COMMANDS = {
       [`Dossier de compétences : ${CONTACT.dossier}`, "out"],
     ];
   },
+  ask: () => [["Usage : ask <question>, par exemple : ask quand est-il disponible ?", "out"]],
   ls: () => [["profile.json  skills.json  experience.log  projects/  contact.vcf", "out"]],
   pwd: () => [["/home/dimitri/nantes", "out"]],
   date: () => [[new Date().toLocaleString("fr-FR"), "out"]],
@@ -256,6 +260,14 @@ function run(raw) {
   const lower = cmd.toLowerCase();
 
   if (lower === "clear") { out.innerHTML = ""; return; }
+  if (lower.startsWith("ask ") && window.PortfolioAssistant) {
+    const a = window.PortfolioAssistant.answer(cmd.slice(4));
+    print(a.text, "ok");
+    if (a.sources.length) print(`sources : ${a.sources.map(window.PortfolioAssistant.sourceLabel).join(" · ")}`, "out");
+    if (a.wantsOffer) print("La comparaison d'offre se fait dans la version classique du site.", "out");
+    print("démo : réponse écrite à l'avance, version IA en préparation", "out");
+    return;
+  }
   if (lower.startsWith("sudo")) {
     if (lower.includes("hire")) {
       print("[sudo] mot de passe pour recruteur : ********", "out");
