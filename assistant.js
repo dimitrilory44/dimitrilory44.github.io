@@ -26,6 +26,11 @@ const SOURCES = {
 const CONTACT_ACTION = { label: "Écrire à Dimitri", href: "mailto:lorydim44@gmail.com" };
 const CV_ACTION = { label: "Ouvrir le CV (PDF)", href: "cv/CV_Dimitri_Lory.pdf" };
 
+const JAVA_REPLY = {
+  text: "Il a plus de 5 ans d'expérience, de Java 8 à Java 21, surtout avec Spring Boot. Ses missions couvrent l'assurance, le leasing, la banque et les collectivités.",
+  sources: ["kereis", "leasecom", "competences"], actions: [CV_ACTION],
+};
+
 // En cas d'égalité entre deux sujets, le premier de la liste l'emporte
 const TOPICS = [
   { match: /salaire|remuneration|pretention|\btjm\b/g,
@@ -43,16 +48,35 @@ const TOPICS = [
   { match: /\btests?\b|\btdd\b|qualite|couverture|junit|fiab/g,
     text: "Les tests font partie de ses missions : 95 % de couverture en TDD chez Sopra Steria, tests unitaires et d'intégration chez Kereis, JUnit et Mockito sur Task Manager.",
     sources: ["sopra", "kereis", "taskmanager"] },
+  { match: /\baws\b|datalake|\bcloud\b/g,
+    text: "Chez Kereis, il a écrit des requêtes d'extraction sur un datalake AWS et participé au déploiement sur le cloud via GitLab CI. Le site ne mentionne pas d'autre usage d'AWS.",
+    sources: ["kereis"] },
+  { match: /docker|conteneur|devops|gitlab|\bci ?\/ ?cd\b|deploie|deploiement|\bmaven\b|\bgradle\b|\bgit\b/g,
+    text: "Docker, Maven, Gradle, Git et GitLab CI font partie de ses outils. Il a déployé avec GitLab CI chez Kereis, et sur Kubernetes via ArgoCD chez Leasecom.",
+    sources: ["competences", "kereis", "leasecom"] },
+  { match: /postgres|mysql|\boracle\b|\bsql\b|bases? de donnees|hibernate|\bjpa\b/g,
+    text: "Côté données, il utilise PostgreSQL et MySQL, avec JPA / Hibernate. Il a travaillé avec MySQL sur Task Manager et avec Oracle chez EID Information.",
+    sources: ["competences", "taskmanager", "eid"] },
+  { match: /micronaut|groovy|grails/g,
+    text: "Il a conçu des fonctionnalités en microservices Groovy / Micronaut chez Kereis. Grails figure aussi dans ses compétences.",
+    sources: ["kereis", "competences"] },
+  { match: /\bapis?\b|\brest(ful)?\b|\bjwt\b|securite|openapi|swagger/g,
+    text: "Sur Task Manager, il a conçu une API REST sécurisée par JWT et Spring Security, avec des rôles admin / utilisateur et une documentation OpenAPI.",
+    sources: ["taskmanager", "competences"] },
+  { match: /javascript/g,
+    text: "Il a fait du front JavaScript chez Digiwin, et TypeScript fait partie de ses compétences. Ce site est aussi écrit en JavaScript, en pilotant Claude Code.",
+    sources: ["digiwin", "competences"] },
+  { match: /scrum|kanban|\bagile\b|methode|methodologie/g,
+    text: "Scrum, Kanban et l'intégration continue font partie de ses méthodes de travail.",
+    sources: ["competences"] },
   { match: /angular|\bvue\b|vue\.?js|front|typescript|interface/g,
     text: "Côté interface, il a travaillé avec Angular 18 chez Kereis, Vue.js chez Leasecom et Sopra Steria, et utilise Angular 21 avec Signals sur Streaming Explorer.",
     sources: ["kereis", "leasecom", "streaming"] },
   { match: /projet|streaming|github|realisation|portfolio/g,
     text: "Son projet du moment est Streaming Explorer : une application Angular 21 qui trouve des films et séries selon vos abonnements. Un backend Spring Boot et une recherche en langage naturel par IA sont prévus. Il prépare aussi la version IA de cet assistant.",
     sources: ["streaming", "assistant"], actions: [{ label: "Voir le code", href: "https://github.com/dimitrilory44/streaming-app" }] },
-  { match: /\bjava\b|spring|backend|back-end|experience|parcours|mission|niveau/g,
-    text: "Il a plus de 5 ans d'expérience, de Java 8 à Java 21, surtout avec Spring Boot. Ses missions couvrent l'assurance, le leasing, la banque et les collectivités.",
-    sources: ["kereis", "leasecom", "competences"], actions: [CV_ACTION] },
-  { match: /nantes|\bou\b.*(travail|habite|base)|localis|teletravail|hybride|remote|langue|anglais/g,
+  { match: /\bjava\b|spring|backend|back-end/g, ...JAVA_REPLY },
+  { match: /nantes|\bou\b.*(travailler|habite|\bbase\b)|localis|teletravail|hybride|remote|langue|anglais/g,
     text: "Dimitri est à Nantes et cherche en hybride, à Nantes et alentours. Il parle français et a un anglais technique.",
     sources: ["profil"] },
   { match: /contact|joindre|appeler|telephone|mail|\bcv\b|linkedin/g,
@@ -62,6 +86,11 @@ const TOPICS = [
     text: "Bonjour ! Posez-moi une question sur le parcours de Dimitri, ou collez une offre pour la comparer à son profil.", sources: [] },
 ];
 
+// Question générale sur le parcours : utilisée seulement si aucun sujet précis n'est reconnu,
+// et jamais pour une technologie inconnue (« son niveau en Haskell ? »)
+const GENERAL = /experience|parcours|mission|niveau|\bou\b.*travaille/;
+const UNKNOWN_SUBJECT = /\b(?:experience|niveau)s? (?:en|avec|sur|de|du) (?!(?:developpement|developpeur|entreprise|mission|informatique|general|equipe|dimitri)\b)\S/;
+
 // Liens : la démo ne peut pas ouvrir une page, et les mots d'une adresse ne doivent pas compter comme du contenu
 const LINK = /(?:https?:\/\/|www\.)\S+|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|fr|org|eu)\/\S*/gi;
 const LINK_REPLY = {
@@ -70,17 +99,33 @@ const LINK_REPLY = {
 };
 const stripLinks = (text) => text.replace(LINK, " ").trim();
 
+const matching = (list, text) => list.filter(([, re]) => re.test(text));
+
+// Technologie absente du site : on le dit clairement, puis on complète avec le sujet reconnu s'il y en a un
+function missingReply(labels, topic) {
+  const names = labels.length > 1 ? `${labels.slice(0, -1).join(", ")} et ${labels.at(-1)}` : labels[0];
+  const gap = `${names} ${labels.length > 1 ? "ne sont pas mentionnés" : "n'est pas mentionné"} sur cette page.`;
+  return {
+    text: topic ? `${gap} ${topic.text}` : `${gap} Dimitri peut vous répondre directement.`,
+    sources: topic ? topic.sources : [],
+    actions: (topic && topic.actions) || [CONTACT_ACTION, CV_ACTION],
+  };
+}
+
 function answer(question) {
   const text = stripLinks(question);
   const hasLink = text !== question.trim();
   const q = norm(text);
   if (hasLink && /\b(offre|annonce|poste|fiche|lien)s?\b/.test(q)) return LINK_REPLY;
+  const missing = matching(OFFER_MISSING, q).map(([label]) => label);
   let best = null, bestScore = 0;
   TOPICS.forEach((t) => {
     const score = (q.match(t.match) || []).length;
     if (score > bestScore) { best = t; bestScore = score; }
   });
+  if (missing.length) return missingReply(missing, best);
   if (!best && hasLink) return LINK_REPLY;
+  if (!best && GENERAL.test(q) && !UNKNOWN_SUBJECT.test(q)) return JAVA_REPLY;
   return best || {
     text: "Cette démo ne couvre pas encore cette question. Dimitri peut vous répondre directement.",
     sources: [], actions: [CONTACT_ACTION],
@@ -98,11 +143,11 @@ const OFFER_SKILLS = [
   ["Scrum / Kanban", /scrum|kanban|\bagile\b/, "competences"],
 ];
 const OFFER_LEARNING = [["Python", /python/], ["Machine learning", /machine learning|apprentissage automatique/], ["Deep learning", /deep learning/], ["Intégration de l'IA", /\bia\b|\bai\b|\bllms?\b|intelligence artificielle/]];
-const OFFER_MISSING = [["RAG", /\brag\b/], ["LangChain", /langchain/], ["MLOps", /mlops|llmops/], ["React", /\breact\b/], ["Node.js", /node\.?js/], ["C# / .NET", /c#|\.net\b/], ["PHP", /\bphp\b/], ["Go", /\bgolang\b/], ["Azure", /\bazure\b/], ["Google Cloud", /\bgcp\b|google cloud/], ["Terraform", /terraform/], ["Jenkins", /jenkins/], ["MongoDB", /mongo/], ["Elasticsearch", /elastic/]];
+const OFFER_MISSING = [["RAG", /\brag\b/], ["LangChain", /langchain/], ["MLOps", /mlops|llmops/], ["React", /\breact\b/], ["Node.js", /node\.?js/], ["C# / .NET", /c#|\.net\b/], ["PHP", /\bphp\b/], ["Go", /\bgolang\b/], ["Azure", /\bazure\b/], ["Google Cloud", /\bgcp\b|google cloud/], ["Terraform", /terraform/], ["Jenkins", /jenkins/], ["MongoDB", /mongo/], ["Elasticsearch", /elastic/], ["Kotlin", /\bkotlin\b/], ["Rust", /\brust\b/], ["C++", /\bc\+\+/], ["Ruby", /\bruby\b/], ["Django", /django/], ["NestJS", /nest\.?js/], ["Next.js", /next\.?js/], ["GraphQL", /graphql/], ["RabbitMQ", /rabbitmq/], ["Redis", /\bredis\b/], ["Ansible", /ansible/]];
 
 function analyzeOffer(offer) {
   const t = norm(stripLinks(offer));
-  const hits = (list) => list.filter(([, re]) => re.test(t));
+  const hits = (list) => matching(list, t);
   return {
     strong: hits(OFFER_SKILLS).map(([label, , source]) => ({ label, source })),
     learning: hits(OFFER_LEARNING).map(([label]) => label),
@@ -378,8 +423,11 @@ function welcome() {
 launcher.addEventListener("click", () => setOpen(true));
 document.querySelectorAll("[data-open-assistant]").forEach((b) => { b.hidden = false; b.addEventListener("click", () => setOpen(true)); });
 document.querySelectorAll("[data-open-offer]").forEach((b) => { b.hidden = false; b.addEventListener("click", () => { setOpen(true); offerForm(); }); });
-// Sur mobile, le lanceur se réduit à son icône dès qu'on fait défiler la page
-const compactLauncher = () => launcher.classList.toggle("is-compact", window.scrollY > 120);
+// Sur mobile, le lanceur se réduit à son icône dès qu'on fait défiler la page,
+// et dès l'ouverture sur les petits écrans, où il recouvrirait les boutons de l'en-tête
+const tiny = window.matchMedia("(max-width: 380px), (max-width: 560px) and (max-height: 720px)");
+const compactLauncher = () => launcher.classList.toggle("is-compact", tiny.matches || window.scrollY > 120);
+tiny.addEventListener("change", compactLauncher);
 window.addEventListener("scroll", compactLauncher, { passive: true });
 compactLauncher();
 panel.querySelector('[data-as="close"]').addEventListener("click", () => setOpen(false));

@@ -77,6 +77,8 @@ body::before {
 .nav-links a { color: var(--muted); text-decoration: none; }
 .nav-links a:hover, .nav-links a.active { color: var(--ink); }
 @media (max-width: 720px) { .nav-links { display: none; } .nav .btn-small { margin-left: auto; } }
+@media (max-width: 440px) { .nav-brand { white-space: nowrap; } }
+@media (max-width: 380px) { .nav .wrap { gap: 0.6rem; } .nav-brand { gap: 0.45rem; } .nav .btn-small { padding-inline: 0.75rem; } }
 
 /* Boutons */
 .btn {
@@ -420,7 +422,8 @@ html.is-loading body { overflow: hidden; }
 .nav-links { margin-left: auto; }
 .nav-links + .mode-switch { margin-left: 0; }
 @media (max-width: 720px) { .nav-links + .mode-switch { margin-left: auto; } .nav .btn-small { margin-left: 0; } }
-@media (max-width: 400px) { .ms-text { display: none; } }
+@media (max-width: 440px) { .ms-text { display: none; } }
+@media (max-width: 350px) { .ms-icon { display: none; } .nav .mode-switch { padding-inline: 0.4rem; } }
 
 html[data-mode="dev"] body { background: #0b0f14; }
 
