@@ -67,22 +67,28 @@
 .burger[aria-expanded="true"] path:nth-child(2) { opacity: 0; }
 .burger[aria-expanded="true"] path:nth-child(3) { transform: rotate(-45deg) translateY(-5px); }
 
-/* Menu burger : le grand cercle vert de l'en-tête (.s1) s'étend jusqu'à recouvrir toute la page, la barre reste au-dessus */
+/* Menu burger : un cercle part du bouton et s'étend jusqu'à recouvrir toute la page, la barre reste au-dessus */
 @media (max-width: 720px) {
   .burger:not([hidden]) { display: grid; margin-right: -0.6rem; }
   .menu-plein { overflow: hidden; }
-  .menu-plein .nav { z-index: 25; }
+  /* Menu ouvert : bleu nuit de la section contact et touches d'ambre, dans les deux thèmes */
+  .menu-plein .nav {
+    z-index: 25; --ink: var(--contact-fg); --accent: #f0b458; --accent-ink: #142029; --warm: #f0b458;
+    --accent-soft: rgba(255, 255, 255, 0.1); --line: rgba(255, 255, 255, 0.2); --surface: rgba(255, 255, 255, 0.08);
+  }
+  /* À la fermeture, les icônes attendent que le cercle les ait dépassées pour reprendre leur couleur */
+  .nav-icone, .mono { transition: background 0.2s ease 0.2s, color 0.2s ease 0.2s, border-color 0.2s ease 0.2s; }
+  .menu-plein .nav-icone, .menu-plein .mono { transition-delay: 0s; }
   .nav-brand, .nav-icone { z-index: 1; }
   .nav-brand { position: relative; }
   .nav-menu {
-    position: fixed; inset: 0; margin: 0; overflow-y: auto; background: color-mix(in srgb, var(--accent-soft) 70%, var(--bg));
-    --cercle: 9rem; --centre: calc(100% - 2rem) 3rem; /* taille et place de .s1 sur téléphone */
+    position: fixed; inset: 0; margin: 0; overflow-y: auto; background: var(--contact-bg);
+    --centre: calc(100% - 1.8rem) 1.875rem; /* centre du bouton */
     padding: calc(var(--barre) + env(safe-area-inset-top, 0px) + 1rem) max(24px, env(safe-area-inset-right, 0px)) 2rem max(24px, env(safe-area-inset-left, 0px));
-    visibility: hidden; clip-path: circle(var(--cercle) at var(--centre));
+    visibility: hidden; clip-path: circle(0 at var(--centre));
     transition: clip-path 0.45s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.45s;
   }
   .nav-menu.ouvert { visibility: visible; clip-path: circle(calc(100vh + 100vw) at var(--centre)); transition: clip-path 0.7s cubic-bezier(0.5, 0, 0.2, 1); }
-  .defile .nav-menu { --cercle: 0rem; } /* page défilée : le cercle n'est plus à l'écran, il naît au même endroit */
   .nav-menu::after { content: ""; position: fixed; pointer-events: none; width: 6rem; height: 6rem; right: 2rem; bottom: 3rem; border: 2px solid var(--warm); border-radius: 22px; opacity: 0.4; rotate: 18deg; }
   .nav-links { position: relative; z-index: 1; flex-direction: column; gap: 0; width: 100%; margin: auto 0; }
   .menu-contact { display: block; }
