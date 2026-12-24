@@ -9,9 +9,7 @@
 .forme { position: absolute; z-index: 0; pointer-events: none; color: var(--accent); opacity: 0.4; }
 .forme svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .forme svg * { vector-effect: non-scaling-stroke; }
-.contact .forme { color: #5cc6a6; }
 .forme.pleine { opacity: 0.75; color: var(--accent-soft); }
-.contact .forme.pleine { color: #1d6b58; opacity: 0.55; }
 .forme.pleine svg { fill: currentColor; stroke: none; }
 .forme svg, .s2, .s3 { animation: flotte var(--duree, 26s) ease-in-out infinite alternate; }
 .s3 { --tour: 40deg; --duree: 22s; }
@@ -23,20 +21,17 @@
 .forme.pleine { transition: scale 1.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .forme.pleine.cachee { scale: 0; }
 
-/* Remplissage : la couleur monte dans le bloc comme un liquide. Le texte reste clair sur les deux fonds. */
+/* Remplissage : la couleur monte dans le bloc comme un liquide. Le texte reste lisible sur les deux fonds, dans les deux thèmes. */
 .remplissage { position: relative; isolation: isolate; }
 .remplissage > .niveau { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; display: block; }
-.niveau > span { position: absolute; inset: 0; background: #1d6b58; transition: transform 2.4s cubic-bezier(0.45, 0.05, 0.3, 1); }
+.niveau > span { position: absolute; inset: 0; background: var(--plein); transition: transform 2.4s cubic-bezier(0.45, 0.05, 0.3, 1); }
 .niveau > span::before {
   content: ""; position: absolute; left: 0; bottom: calc(100% - 1px); width: 200%; height: 22px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 22' preserveAspectRatio='none'%3E%3Cpath fill='%231d6b58' d='M0 11C25 -3 25 -3 50 11S75 25 100 11 125 -3 150 11 175 25 200 11V22H0Z'/%3E%3C/svg%3E") 0 0 / 50% 100% repeat-x;
+  background: var(--plein); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 22' preserveAspectRatio='none'%3E%3Cpath d='M0 11C25 -3 25 -3 50 11S75 25 100 11 125 -3 150 11 175 25 200 11V22H0Z'/%3E%3C/svg%3E") 0 0 / 50% 100% repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 22' preserveAspectRatio='none'%3E%3Cpath d='M0 11C25 -3 25 -3 50 11S75 25 100 11 125 -3 150 11 175 25 200 11V22H0Z'/%3E%3C/svg%3E") 0 0 / 50% 100% repeat-x;
 }
 .remplissage.vide .niveau > span { transform: translateY(calc(100% + 22px)); }
 .remplissage.monte .niveau > span::before { animation: houle 1.2s linear 2; }
 @keyframes houle { to { transform: translateX(-50%); } }
-.remplissage .contact-label { color: rgba(238, 242, 236, 0.88); }
-.remplissage .contact-links svg { color: #a5e3cf; }
-.remplissage .contact-links { border-top-color: rgba(255, 255, 255, 0.25); }
 
 @media (max-width: 860px) { .forme { opacity: 0.3; } .forme.pleine { opacity: 0.6; } }
 @media (prefers-reduced-motion: reduce) {

@@ -22,7 +22,10 @@
     document.querySelector('meta[name="theme-color"]').content = color;
   }
   theme.addEventListener("click", () => {
+    root.classList.add("change-theme");
     root.dataset.theme = isDark() ? "light" : "dark";
+    getComputedStyle(root).color; // applique les nouvelles couleurs avant de rétablir les transitions
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("change-theme")));
     try { localStorage.setItem("theme", root.dataset.theme); } catch {}
   });
   system.addEventListener("change", showTheme);
