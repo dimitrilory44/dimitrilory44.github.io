@@ -63,9 +63,9 @@
 .theme .soleil, .theme.sombre .lune { display: none; }
 .theme.sombre .soleil { display: block; }
 .burger path { transition: transform 0.2s ease, opacity 0.2s ease; transform-origin: 12px 12px; }
-.burger[aria-expanded="true"] path:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+.burger[aria-expanded="true"] path:nth-child(1) { transform: rotate(45deg) translateY(5px); }
 .burger[aria-expanded="true"] path:nth-child(2) { opacity: 0; }
-.burger[aria-expanded="true"] path:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+.burger[aria-expanded="true"] path:nth-child(3) { transform: rotate(-45deg) translateY(-5px); }
 
 /* Menu burger : il recouvre toute la page, la barre reste au-dessus */
 @media (max-width: 720px) {
