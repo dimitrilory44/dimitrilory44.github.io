@@ -131,9 +131,7 @@ function setMode(mode, animate = true, push = true) {
     window.scrollTo(0, 0);
     if (push) try { history.pushState(null, "", dev ? "#dev" : location.pathname + location.search); } catch (e) {}
     if (dev && window.DevMode) window.DevMode.onEnter();
-    // Sur écran étroit, le bouton du mode dev est masqué en haut de page : le focus revient alors sur le logo
-    const devBtn = classicView.querySelector(".mode-switch");
-    const focusTarget = dev ? devView.querySelector(".exit-dev") : getComputedStyle(devBtn).visibility === "visible" ? devBtn : brand;
+    const focusTarget = dev ? devView.querySelector(".exit-dev") : classicView.querySelector(".mode-switch");
     focusTarget?.focus({ preventScroll: true });
   };
   if (!animate || reduceMotion) { apply(); return; }
