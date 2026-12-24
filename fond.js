@@ -1,5 +1,5 @@
 // Fond vivant : la grille s'éclaire autour du curseur, une onde part de la scène IA quand l'agent répond (ambre)
-// ou quand Dimitri valide (vert), et une onde douce accompagne l'arrivée de chaque section.
+// ou quand Dimitri valide (vert). Ce sont les seules ondes de la page.
 // Rien n'est dessiné quand rien ne bouge.
 {
   const page = document.getElementById("classic"), canvas = document.querySelector(".fond");
@@ -84,7 +84,7 @@
     const k = 1 - Math.exp(-dt * 9);
     mouse.x += (mouse.tx - mouse.x) * k; mouse.y += (mouse.ty - mouse.y) * k;
     mouse.on += (mouse.goal - mouse.on) * (1 - Math.exp(-dt * 5));
-    waves.forEach((w) => { w.age += dt; w.r = w.from + SPEED * w.age; w.power = Math.pow(1 - Math.min(1, w.age / LIFE), 1.4) * w.force; });
+    waves.forEach((w) => { w.age += dt; w.r = w.from + SPEED * w.age; w.power = Math.pow(1 - Math.min(1, w.age / LIFE), 1.4); });
     waves = waves.filter((w) => w.age < LIFE);
     draw();
     const still = !waves.length && Math.abs(mouse.goal - mouse.on) < 0.01 && Math.hypot(mouse.tx - mouse.x, mouse.ty - mouse.y) < 0.3;
@@ -92,9 +92,9 @@
   }
   const wake = () => { if (!raf && W) { last = performance.now(); raf = requestAnimationFrame(frame); } };
 
-  function wave(clientX, clientY, tint, from, force) {
+  function wave(clientX, clientY, tint, from) {
     if (reduce.matches || !W) return;
-    waves.push({ x: clientX, y: clientY + scrollY, tint, from, force, r: from, age: 0, power: force });
+    waves.push({ x: clientX, y: clientY + scrollY, tint, from, r: from, age: 0, power: 1 });
     wake();
   }
 
@@ -106,21 +106,11 @@
     mouse.goal = 1; wake();
   });
   page.addEventListener("pointerleave", () => { mouse.goal = 0; wake(); });
-  // Un clic ou un toucher dans le fond lance une petite onde
-  page.addEventListener("click", (e) => { if (!e.target.closest("a, button, input, .ai-scene")) wave(e.clientX, e.clientY, "me", 0, 0.7); });
   scene.addEventListener("scene:onde", (e) => {
     const r = scene.getBoundingClientRect();
     if (r.bottom < 0) return; // la scène n'est plus à l'écran
-    wave(r.left + r.width / 2, r.top + r.height / 2, e.detail, Math.min(r.width, r.height) * 0.35, 1);
+    wave(r.left + r.width / 2, r.top + r.height / 2, e.detail, Math.min(r.width, r.height) * 0.35);
   });
-  // Première arrivée d'une section : une onde douce part de son titre
-  const arrive = new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (!e.isIntersecting) return;
-    arrive.unobserve(e.target);
-    const r = e.target.getBoundingClientRect();
-    wave(r.left, r.top + r.height / 2, "me", 0, 0.75);
-  }), { rootMargin: "0px 0px -25% 0px" });
-  page.querySelectorAll(":scope > section:not(.as-panel) h2").forEach((h) => arrive.observe(h));
 
   const sizes = new ResizeObserver(measure);
   sizes.observe(canvas); sizes.observe(page);

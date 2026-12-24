@@ -60,7 +60,7 @@ index.html   Structure des deux modes
 style.css    Version classique et bouton du mode dev
 barre.*      Barre du haut : thème clair ou sombre, menu burger, progression de lecture
 scene.css, scene.js   Scène IA animée de l'en-tête
-fond.css, fond.js     Fond vivant : grille de points et ondes
+fond.css, fond.js     Fond vivant : grille de points, et ondes de la scène IA
 formes.js    Formes géométriques et remplissage du bloc contact
 titre.js     Intitulé de poste écrit comme du code
 script.js    Animations et bascule de mode
