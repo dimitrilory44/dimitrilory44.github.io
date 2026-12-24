@@ -149,43 +149,6 @@ document.querySelectorAll("[data-mode-switch]").forEach((btn) =>
 );
 if (location.hash === "#dev") setMode("dev", false, false);
 
-// Bulle du mode développeur, sur les écrans sans survol où rien ne dit ce que fait le bouton </> : une seule fois par visiteur,
-// à partir des compétences et avant le contact, et jamais en même temps que celle de l'assistant (assistant.js)
-{
-  const SEEN = "dev-invite", button = classicView.querySelector(".mode-switch");
-  const skills = document.getElementById("competences"), contact = document.getElementById("contact");
-  const noHover = window.matchMedia("(hover: none), (max-width: 720px)");
-  let seen = false, busy = -Infinity;
-  try { seen = localStorage.getItem(SEEN) === "1"; } catch {}
-  const done = () => {
-    window.removeEventListener("scroll", invite);
-    try { localStorage.setItem(SEEN, "1"); } catch {}
-  };
-  function invite() {
-    // Quelques secondes de calme après la bulle ou le panneau de l'assistant
-    if (document.querySelector(".as-bulle, .assistant-open")) busy = performance.now();
-    if (performance.now() - busy < 4000 || !noHover.matches || classicView.hidden) return;
-    if (skills.getBoundingClientRect().top > window.innerHeight / 2 || contact.getBoundingClientRect().top < window.innerHeight) return;
-    done();
-    const box = document.createElement("div");
-    box.className = "as-bulle dev-bulle";
-    box.innerHTML = `<button type="button">Vous êtes technique ? <span>Essayez le mode dev</span></button>
-      <button type="button" aria-label="Fermer la bulle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>`;
-    button.before(box);
-    const nearContact = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) end(); });
-    const timer = setTimeout(() => { if (!box.matches(":hover, :focus-within")) end(); else box.addEventListener("pointerleave", end); }, 10000);
-    function end() { clearTimeout(timer); nearContact.disconnect(); box.remove(); }
-    nearContact.observe(contact);
-    box.firstElementChild.addEventListener("click", () => { end(); setMode("dev"); });
-    box.lastElementChild.addEventListener("click", end);
-    document.querySelectorAll('[data-mode-switch="dev"]').forEach((b) => b.addEventListener("click", end, { once: true }));
-  }
-  if (!seen) {
-    window.addEventListener("scroll", invite, { passive: true });
-    document.querySelectorAll('[data-mode-switch="dev"]').forEach((b) => b.addEventListener("click", done, { once: true }));
-  }
-}
-
 // Retour / avance du navigateur, ou #dev ajouté à la main dans l'adresse
 window.addEventListener("hashchange", () => {
   const mode = location.hash === "#dev" ? "dev" : "classic";
