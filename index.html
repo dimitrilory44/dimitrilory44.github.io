@@ -31,6 +31,7 @@
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="scene.css">
   <link rel="stylesheet" href="dev.css">
   <link rel="stylesheet" href="assistant.css">
 </head>
@@ -142,36 +143,51 @@
             <a class="btn" href="#parcours">Voir mon parcours</a>
             <a class="btn" href="cv/CV_Dimitri_Lory.pdf" target="_blank" rel="noopener">Mon CV (PDF)</a>
           </div>
+          <p class="seek">Je cherche un <strong>CDI</strong> de développeur Full Stack Java et IA pour l'été 2027, chez un
+            <strong>éditeur de logiciel</strong>, en hybride à Nantes et alentours. Français, anglais technique.</p>
         </div>
 
-        <aside class="profile-card" aria-label="Profil en bref" data-speed="-0.06">
-          <p class="card-label">Profil en bref</p>
-          <dl>
-            <div>
-              <dt>Poste recherché</dt>
-              <dd>Développeur Full Stack Java et IA</dd>
+        <aside class="ai-scene" aria-label="Ma façon de travailler avec l'IA" data-speed="-0.06">
+          <p class="sr-only">Démonstration : Dimitri demande à un agent IA de tester son code Java. L'agent propose deux
+            tests, Dimitri repère un cas oublié, l'agent l'ajoute, puis Dimitri valide.</p>
+          <div class="ai-stage" aria-hidden="true">
+            <ol class="ai-steps">
+              <li class="me on">Dimitri demande</li>
+              <li class="ai on">L'IA propose</li>
+              <li class="me on">Dimitri décide</li>
+            </ol>
+            <div class="ai-src">
+              <div class="ai-file">LoyerService.java<span>écrit par Dimitri</span></div>
+              <div class="ai-code">
+                <span class="ai-ln"><i class="k">public</i> <i class="t">BigDecimal</i> loyer(<i class="t">Contrat</i> contrat) {</span>
+                <span class="ai-ln">  <i class="k">int</i> mois = contrat.mois();</span>
+                <span class="ai-ln">  <i class="k">if</i> (mois &lt;= <i class="n">0</i>) {</span>
+              </div>
             </div>
-            <div>
-              <dt>Cible</dt>
-              <dd>Éditeurs de logiciel</dd>
+            <div class="ai-talk">
+              <p class="ai-ask">Propose des tests pour ce calcul de loyer.</p>
+              <div class="ai-ans">
+                <p class="ai-says"><em>Agent IA</em><span>Voici deux tests :</span></p>
+                <ul>
+                  <li class="ok"><span class="ai-ck"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><b>Le loyer est bien réparti sur la durée</b></li>
+                  <li class="ok"><span class="ai-ck"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><b>Le montant est arrondi au centime</b></li>
+                </ul>
+              </div>
+              <p class="ai-ask">Il manque un cas : le contrat sans durée.</p>
+              <div class="ai-ans">
+                <p class="ai-says"><em>Agent IA</em><span>Bien vu, je l'ajoute :</span></p>
+                <ul>
+                  <li class="ok"><span class="ai-ck"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><b>Un contrat sans durée est refusé</b></li>
+                </ul>
+              </div>
             </div>
-            <div>
-              <dt>Disponibilité</dt>
-              <dd>Été 2027 · CDI</dd>
+            <div class="ai-foot">
+              <div class="ai-input"><span class="ai-typed"></span><i class="ai-bar"></i><span class="ai-hint">Demander à l'agent IA</span><span class="ai-send"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></div>
+              <div class="ai-valid done"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg><span>Relu et validé par Dimitri</span></div>
             </div>
-            <div>
-              <dt>Localisation</dt>
-              <dd>Nantes et alentours · hybride</dd>
-            </div>
-            <div>
-              <dt>Langues</dt>
-              <dd>Français, anglais technique</dd>
-            </div>
-            <div>
-              <dt>En formation</dt>
-              <dd>AI Engineer · OpenClassrooms</dd>
-            </div>
-          </dl>
+            <span class="ai-pointer"><svg viewBox="0 0 24 24"><path d="M4 2.5 20 11l-7 2-3.2 6.8Z"/></svg><em>Dimitri</em></span>
+          </div>
+          <button class="ai-ctrl" type="button">Rejouer</button>
         </aside>
       </div>
 
@@ -767,6 +783,7 @@
   <script src="assistant.js"></script>
   <script src="dev.js"></script>
   <script src="script.js"></script>
+  <script src="scene.js"></script>
 </body>
 
 </html>
