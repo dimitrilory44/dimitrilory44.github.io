@@ -343,8 +343,8 @@ footer .wrap { padding-block: 1.8rem; display: flex; justify-content: space-betw
 .hero-decor > * { position: absolute; will-change: transform; }
 .shape { border-radius: 50%; }
 .s1 { width: 28rem; height: 28rem; right: -8rem; top: -10rem; background: var(--accent-soft); opacity: 0.7; }
-.s2 { width: 9rem; height: 9rem; left: 46%; top: 62%; border: 2px solid var(--warm); opacity: 0.35; }
-.s3 { width: 3.2rem; height: 3.2rem; right: 6%; bottom: 18%; border-radius: 12px; background: var(--warm-soft); transform-origin: center; }
+.s2 { width: 9rem; height: 9rem; left: 46%; top: 62%; border: 2px solid var(--accent); opacity: 0.35; }
+.s3 { width: 3.2rem; height: 3.2rem; right: 6%; bottom: 18%; border-radius: 12px; background: var(--accent-soft); transform-origin: center; }
 @media (max-width: 860px) { .s1 { width: 18rem; height: 18rem; right: -7rem; top: -6rem; } .s2 { display: none; } }
 [data-speed], [data-rel] { will-change: transform; }
 .mock { overflow: hidden; }

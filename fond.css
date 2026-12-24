@@ -5,21 +5,20 @@
 #classic > section:not(.as-panel) { position: relative; overflow: clip; }
 #classic > .hero > .wrap, #classic > section > .wrap, #classic > footer { position: relative; z-index: 2; }
 
-/* Formes géométriques : elles se tracent à l'arrivée de la section, puis flottent lentement */
-.forme { position: absolute; z-index: 0; pointer-events: none; color: var(--warm); opacity: 0.4; }
+/* Formes géométriques, en vert (l'ambre est réservé à l'IA) : elles se tracent à l'arrivée de la section, puis flottent lentement */
+.forme { position: absolute; z-index: 0; pointer-events: none; color: var(--accent); opacity: 0.4; }
 .forme svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .forme svg * { vector-effect: non-scaling-stroke; }
-.forme.verte { color: var(--accent); }
 .contact .forme { color: #5cc6a6; }
-.forme.pleine { opacity: 0.75; color: var(--warm-soft); }
-.forme.pleine.verte { color: var(--accent-soft); }
+.forme.pleine { opacity: 0.75; color: var(--accent-soft); }
 .contact .forme.pleine { color: #1d6b58; opacity: 0.55; }
 .forme.pleine svg { fill: currentColor; stroke: none; }
 .forme svg, .s2, .s3 { animation: flotte var(--duree, 26s) ease-in-out infinite alternate; }
 .s3 { --tour: 40deg; --duree: 22s; }
 .formes-off .forme svg { animation-play-state: paused; }
 @keyframes flotte { from { translate: 0 -10px; rotate: 0deg; } to { translate: 8px 14px; rotate: var(--tour, 30deg); } }
-.forme.trace svg * { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.2s ease; }
+/* 2 et non 1 : au-delà de 100 px, un tiret de 1 laisserait le contour ouvert (trait non mis à l'échelle) */
+.forme.trace svg * { stroke-dasharray: 2; stroke-dashoffset: 2; transition: stroke-dashoffset 2.2s ease; }
 .forme.trace.vue svg * { stroke-dashoffset: 0; }
 .forme.pleine { transition: scale 1.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .forme.pleine.cachee { scale: 0; }
