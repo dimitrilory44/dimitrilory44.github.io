@@ -31,7 +31,8 @@ La seule ressource externe est Google Fonts, avec des polices de repli système.
 - **Scène IA dans l'en-tête** : un échange de démonstration avec un agent (demande, tests proposés, cas oublié repéré, validation), avec pause et relecture ; rien n'est envoyé à un modèle
 - **Squelette de chargement** affiché pendant le chargement de la page
 - **Apparition progressive des blocs** au défilement (`IntersectionObserver`), sans jamais masquer ce qui est déjà visible à l'ouverture
-- **Intitulé de poste écrit comme du code** à l'ouverture, sans décalage de la mise en page
+- **Intitulé de poste écrit comme du code** à l'ouverture, en deux temps (le métier, puis la formation), sans décalage de la mise en page
+- **Nom dans la barre de navigation** affiché seulement quand le grand nom de l'en-tête a quitté l'écran
 - **Fond vivant** sur toute la page : une grille de points (`canvas`) qui réagit au curseur, aux réponses de la scène IA et à l'arrivée des sections ; rien n'est redessiné au repos
 - **Formes géométriques** qui se tracent puis flottent lentement, et **effet de remplissage** sur le bloc contact
 - **Effet parallax** dans l'en-tête (`requestAnimationFrame`)
