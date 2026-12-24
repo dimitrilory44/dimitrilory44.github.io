@@ -404,7 +404,13 @@ html.is-loading body { overflow: hidden; }
 }
 .mode-switch:hover { border-color: var(--accent); }
 .mode-switch:focus-visible { border-radius: 50%; }
-.mode-switch[data-info]::after { top: 50%; right: calc(100% + 0.6rem); translate: 0 -50%; }
+/* Son nom, au survol et au clavier */
+.mode-switch::after {
+  content: attr(data-info); position: absolute; top: 50%; right: calc(100% + 0.6rem); translate: 0 -50%; padding: 0.35rem 0.65rem; border-radius: 8px;
+  background: var(--ink); color: var(--bg); font: 500 0.8rem/1.3 var(--font-body); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.15s ease;
+}
+.mode-switch:focus-visible::after { opacity: 1; }
+@media (hover: hover) { .mode-switch:hover::after { opacity: 1; } }
 .assistant-open .mode-switch { display: none; }
 /* Avec le menu burger, qui le propose déjà, il n'apparaît qu'au défilement : rien ne couvre l'en-tête */
 @media (max-width: 720px) { .nav:not(.defile) ~ .mode-switch { opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0s linear 0.25s; } }

@@ -16,8 +16,7 @@
   const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : system.matches);
   function showTheme() {
     theme.classList.toggle("sombre", isDark());
-    theme.dataset.info = isDark() ? "Passer en thème clair" : "Passer en thème sombre";
-    theme.setAttribute("aria-label", theme.dataset.info);
+    theme.setAttribute("aria-label", isDark() ? "Passer en thème clair" : "Passer en thème sombre");
     // La barre du navigateur mobile prend la couleur du fond, pour prolonger la page
     const color = root.dataset.mode === "dev" ? "#0b0f14" : getComputedStyle(root).getPropertyValue("--bg").trim();
     document.querySelector('meta[name="theme-color"]').content = color;
