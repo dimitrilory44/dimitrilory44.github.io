@@ -31,6 +31,7 @@
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="fond.css">
   <link rel="stylesheet" href="scene.css">
   <link rel="stylesheet" href="dev.css">
   <link rel="stylesheet" href="assistant.css">
@@ -104,6 +105,7 @@
   </div>
 
   <div id="classic">
+    <canvas class="fond" aria-hidden="true"></canvas>
     <nav class="nav" aria-label="Navigation principale">
       <div class="wrap">
         <a class="nav-brand" href="#top"><span class="mono">DL</span> Dimitri Lory</a>
@@ -123,7 +125,6 @@
 
     <header class="hero" id="top">
       <div class="hero-decor" aria-hidden="true">
-        <div class="dots" data-speed="0.15"></div>
         <span class="shape s1" data-speed="0.35"></span>
         <span class="shape s2" data-speed="0.2"></span>
         <span class="shape s3" data-speed="0.5"></span>
@@ -645,7 +646,8 @@
             alentours, en hybride. Parlons-en dès maintenant : je réponds rapidement par e-mail ou par téléphone.</p>
           <button class="btn" type="button" data-open-offer hidden>Comparer votre offre à mon profil</button>
         </div>
-        <div class="contact-box">
+        <div class="contact-box remplissage">
+          <span class="niveau" aria-hidden="true"><span></span></span>
           <div class="contact-row">
             <div><span class="contact-label">E-mail</span><code id="email">lorydim44@gmail.com</code></div>
             <button class="copy-btn" id="copy-email" type="button">Copier</button>
@@ -782,7 +784,10 @@
   <div class="mode-flash" aria-hidden="true"></div>
   <script src="assistant.js"></script>
   <script src="dev.js"></script>
+  <script src="formes.js"></script>
   <script src="script.js"></script>
+  <script src="titre.js"></script>
+  <script src="fond.js"></script>
   <script src="scene.js"></script>
 </body>
 

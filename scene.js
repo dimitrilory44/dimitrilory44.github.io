@@ -52,11 +52,15 @@
     steps.forEach((s, k) => s.classList.toggle("on", k === step || t >= END));
   }
 
+  const WAVES = [[ANSWER[0], "ai"], [ANSWER[1], "ai"], [CLICK, "me"]];
   let t = 0, last = 0, raf = 0;
   const playing = () => raf !== 0;
-  const text = () => { btn.textContent = playing() ? "Pause" : t >= END ? "Rejouer" : "Reprendre"; };
+  const text = () => { btn.textContent = playing() ? "Pause" : t >= END ? "Rejouer" : t === 0 ? "Lancer" : "Reprendre"; };
   function tick(now) {
+    const before = t;
     t = Math.min(END, t + Math.min(0.1, (now - last) / 1000)); last = now;
+    // Le fond réagit aux réponses de l'agent et à la validation
+    WAVES.forEach(([at, who]) => { if (before < at && t >= at) root.dispatchEvent(new CustomEvent("scene:onde", { detail: who })); });
     render(t);
     raf = t < END ? requestAnimationFrame(tick) : 0;
     if (!raf) text();
@@ -68,10 +72,10 @@
 
   if (reduce.matches) { t = END; render(t); text(); }
   else {
-    render(0);
-    // Démarre quand la scène est visible, une fois le squelette de chargement retiré
+    render(0); text();
+    // Démarre quand la scène est visible, une fois le nom et l'intitulé écrits
     const io = new IntersectionObserver((es) => {
-      if (es.some((e) => e.isIntersecting)) { io.disconnect(); setTimeout(play, 900); }
+      if (es.some((e) => e.isIntersecting)) { io.disconnect(); Promise.resolve(window.titreFini).then(() => setTimeout(() => { if (t === 0) play(); }, 500)); }
     }, { threshold: 0.3 });
     io.observe(root);
   }

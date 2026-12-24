@@ -1,0 +1,45 @@
+/* Fond vivant : une seule grille de points pour toute la page, dessinée sur un canvas fixe (fond.js).
+   Elle passe au-dessus des fonds de section et derrière les contenus. */
+.fond { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+/* Ordre des couches : fond de section, formes, points, contenu */
+#classic > section { position: relative; overflow: clip; }
+#classic > .hero > .wrap, #classic > section > .wrap, #classic > footer { position: relative; z-index: 2; }
+
+/* Formes géométriques : elles se tracent à l'arrivée de la section, puis flottent lentement */
+.forme { position: absolute; z-index: 0; pointer-events: none; color: var(--warm); opacity: 0.4; }
+.forme svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.forme svg * { vector-effect: non-scaling-stroke; }
+.forme.verte { color: var(--accent); }
+.contact .forme { color: #5cc6a6; }
+.forme.pleine { opacity: 0.75; color: var(--warm-soft); }
+.forme.pleine.verte { color: var(--accent-soft); }
+.contact .forme.pleine { color: #1d6b58; opacity: 0.55; }
+.forme.pleine svg { fill: currentColor; stroke: none; }
+.forme svg, .s2, .s3 { animation: flotte var(--duree, 26s) ease-in-out infinite alternate; }
+.s3 { --tour: 40deg; --duree: 22s; }
+.formes-off .forme svg { animation-play-state: paused; }
+@keyframes flotte { from { translate: 0 -10px; rotate: 0deg; } to { translate: 8px 14px; rotate: var(--tour, 30deg); } }
+.forme.trace svg * { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.2s ease; }
+.forme.trace.vue svg * { stroke-dashoffset: 0; }
+.forme.pleine { transition: scale 1.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.forme.pleine.cachee { scale: 0; }
+
+/* Remplissage : la couleur monte dans le bloc comme un liquide. Le texte reste clair sur les deux fonds. */
+.remplissage { position: relative; isolation: isolate; }
+.remplissage > .niveau { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; display: block; }
+.niveau > span { position: absolute; inset: 0; background: #1d6b58; transition: transform 2.4s cubic-bezier(0.45, 0.05, 0.3, 1); }
+.niveau > span::before {
+  content: ""; position: absolute; left: 0; bottom: calc(100% - 1px); width: 200%; height: 22px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 22' preserveAspectRatio='none'%3E%3Cpath fill='%231d6b58' d='M0 11C25 -3 25 -3 50 11S75 25 100 11 125 -3 150 11 175 25 200 11V22H0Z'/%3E%3C/svg%3E") 0 0 / 50% 100% repeat-x;
+}
+.remplissage.vide .niveau > span { transform: translateY(calc(100% + 22px)); }
+.remplissage.monte .niveau > span::before { animation: houle 1.2s linear 2; }
+@keyframes houle { to { transform: translateX(-50%); } }
+.remplissage .contact-label { color: rgba(238, 242, 236, 0.88); }
+.remplissage .contact-links svg { color: #a5e3cf; }
+.remplissage .contact-links { border-top-color: rgba(255, 255, 255, 0.25); }
+
+@media (max-width: 860px) { .forme { opacity: 0.3; } .forme.pleine { opacity: 0.6; } }
+@media (prefers-reduced-motion: reduce) {
+  .forme svg, .s2, .s3, .remplissage.monte .niveau > span::before { animation: none; }
+}

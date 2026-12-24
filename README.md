@@ -21,7 +21,7 @@ La bascule se fait par un interrupteur dans la navigation. L'ancre `#dev` permet
 
 **HTML, CSS et JavaScript, sans framework ni étape de build.**
 
-C'est un choix volontaire : le site est statique, sans état à gérer ni données à synchroniser, donc un framework comme Angular n'apporterait que du poids et une chaîne de build. Le code tient en neuf fichiers, et le dépôt se déploie tel quel sur GitHub Pages.
+C'est un choix volontaire : le site est statique, sans état à gérer ni données à synchroniser, donc un framework comme Angular n'apporterait que du poids et une chaîne de build. Le code tient en treize fichiers, et le dépôt se déploie tel quel sur GitHub Pages.
 
 La seule ressource externe est Google Fonts, avec des polices de repli système.
 
@@ -31,6 +31,9 @@ La seule ressource externe est Google Fonts, avec des polices de repli système.
 - **Scène IA dans l'en-tête** : un échange de démonstration avec un agent (demande, tests proposés, cas oublié repéré, validation), avec pause et relecture ; rien n'est envoyé à un modèle
 - **Squelette de chargement** affiché pendant le chargement de la page
 - **Apparition progressive des blocs** au défilement (`IntersectionObserver`), sans jamais masquer ce qui est déjà visible à l'ouverture
+- **Nom et intitulé écrits comme du code** à l'ouverture, sans décalage de la mise en page
+- **Fond vivant** sur toute la page : une grille de points (`canvas`) qui réagit au curseur, aux réponses de la scène IA et à l'arrivée des sections ; rien n'est redessiné au repos
+- **Formes géométriques** qui se tracent puis flottent lentement, et **effet de remplissage** sur le bloc contact
 - **Effet parallax** dans l'en-tête (`requestAnimationFrame`)
 - **Bouton retour en haut** avec anneau de progression de lecture, et une version terminal en mode développeur (commande et barre de progression ASCII)
 - **CV et dossier de compétences** en PDF, hébergés sur le site : le CV dès l'en-tête, les deux documents dans la section contact et via la commande `cv` du terminal
@@ -55,6 +58,9 @@ La seule ressource externe est Google Fonts, avec des polices de repli système.
 index.html   Structure des deux modes
 style.css    Version classique et interrupteur de mode
 scene.css, scene.js   Scène IA animée de l'en-tête
+fond.css, fond.js     Fond vivant : grille de points et ondes
+formes.js    Formes géométriques et remplissage du bloc contact
+titre.js     Nom et intitulé écrits comme du code
 script.js    Animations, bascule de mode, retour en haut
 dev.css      Styles du mode développeur, isolés sous #dev
 assistant.js, assistant.css   Assistant (démo), sans appel à un modèle
