@@ -66,6 +66,7 @@ titre.js     Intitulé de poste écrit comme du code
 script.js    Animations et bascule de mode
 dev.css      Styles du mode développeur, isolés sous #dev
 assistant.js, assistant.css   Assistant (démo), sans appel à un modèle
+bulles.js, bulles.css   Bulles d'invitation de l'assistant et du mode développeur
 dev.js       API simulée, logs de démarrage et terminal
 img/         Images du site et image d'aperçu de partage (og-image.png)
 favicon.svg, apple-touch-icon.png   Icônes du site
@@ -89,7 +90,7 @@ puis ouvrir http://localhost:8000.
 
 ## Mettre en ligne
 
-Les adresses des fichiers `.css` et `.js` portent un numéro dans `index.html` (`style.css?v=14`). Il faut l'augmenter partout quand l'un d'eux change, sinon le navigateur d'un visiteur peut mélanger anciens et nouveaux fichiers pendant une dizaine de minutes.
+Les adresses des fichiers `.css` et `.js` portent un numéro dans `index.html` (`style.css?v=16`). Il faut l'augmenter partout quand l'un d'eux change, sinon le navigateur d'un visiteur peut mélanger anciens et nouveaux fichiers pendant une dizaine de minutes.
 
 ## Contact
 
