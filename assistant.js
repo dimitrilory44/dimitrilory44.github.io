@@ -438,6 +438,34 @@ const compactLauncher = () => launcher.classList.toggle("is-compact", tiny.match
 tiny.addEventListener("change", compactLauncher);
 window.addEventListener("scroll", compactLauncher, { passive: true });
 compactLauncher();
+
+// Bulle d'invitation : une seule fois par visiteur, après l'en-tête et avant le contact, pour ne couvrir ni leurs boutons ni leurs liens
+const INVITED = "assistant-invite";
+let invited = false;
+try { invited = localStorage.getItem(INVITED) === "1"; } catch {}
+const contact = document.getElementById("contact");
+function invite() {
+  if (window.scrollY < window.innerHeight * 0.8 || host.hidden || !panel.hidden) return;
+  window.removeEventListener("scroll", invite);
+  if (contact.getBoundingClientRect().top < window.innerHeight) return;
+  try { localStorage.setItem(INVITED, "1"); } catch {}
+  const box = el("div", "as-bulle"), talk = el("button", "", "Une question sur mon parcours ?"), close = el("button");
+  talk.type = close.type = "button";
+  close.setAttribute("aria-label", "Fermer la bulle");
+  close.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+  box.append(talk, close);
+  box.style.setProperty("--lanceur", `${launcher.offsetWidth}px`);
+  launcher.before(box);
+  const nearContact = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) end(); });
+  const timer = setTimeout(() => { if (!box.matches(":hover, :focus-within")) end(); else box.addEventListener("pointerleave", end); }, 10000);
+  function end() { clearTimeout(timer); nearContact.disconnect(); box.remove(); }
+  nearContact.observe(contact);
+  talk.addEventListener("click", () => { end(); setOpen(true); });
+  close.addEventListener("click", end);
+  launcher.addEventListener("click", end, { once: true });
+}
+if (!invited) window.addEventListener("scroll", invite, { passive: true });
+
 panel.querySelector('[data-as="close"]').addEventListener("click", () => setOpen(false));
 panel.querySelector('[data-as="reset"]').addEventListener("click", () => { session++; log.replaceChildren(); welcome(); log.scrollTop = 0; });
 panel.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });

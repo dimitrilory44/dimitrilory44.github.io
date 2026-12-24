@@ -15,7 +15,7 @@ Un seul site, deux lectures : une version claire pour les recruteurs, et un **mo
 - **Version classique** : scène animée de travail avec un agent IA, poste recherché, chiffres clés, compétences, frise du parcours, projets, parcours AI Engineer, formation et contact, avec le CV et le dossier de compétences à télécharger. Pensée pour être comprise en une minute.
 - **Mode développeur** : le portfolio démarre comme une application Spring Boot (bannière ASCII et logs de démarrage qui retracent le parcours), puis le profil se consulte comme une **API documentée façon Swagger** (`GET /api/v1/profile`, `/skills`, `/experiences`, `/projects`, `/education`, `/education/projects`, `GET /actuator/health` et `POST /api/v1/hire`). Un **terminal interactif** permet aussi de taper des commandes (`help`, `whoami`, `skills`, `experience`, `projects`, `education`, `contact`, `cv`, `clear`… et une commande cachée).
 
-La bascule se fait par un interrupteur dans la navigation. L'ancre `#dev` permet de partager directement le mode développeur.
+La bascule se fait par le bouton `</>`, au-dessus de l'assistant, ou depuis le menu sur téléphone. L'ancre `#dev` permet de partager directement le mode développeur.
 
 ## Stack
 
@@ -36,11 +36,11 @@ La seule ressource externe est Google Fonts, avec des polices de repli système.
 - **Fond vivant** sur toute la page : une grille de points (`canvas`) qui réagit au curseur, aux réponses de la scène IA et à l'arrivée des sections ; rien n'est redessiné au repos
 - **Formes géométriques** qui se tracent puis flottent lentement, et **effet de remplissage** sur le bloc contact
 - **Effet parallax** dans l'en-tête (`requestAnimationFrame`)
-- **Bouton retour en haut** avec anneau de progression de lecture, et une version terminal en mode développeur (commande et barre de progression ASCII)
+- **Logo animé** : retour en haut de page, avec anneau de progression de lecture ; une version terminal en mode développeur (commande et barre de progression ASCII)
 - **CV et dossier de compétences** en PDF, hébergés sur le site : le CV dès l'en-tête, les deux documents dans la section contact et via la commande `cv` du terminal
 - **Contact adapté à l'appareil** : bouton *Copier* pour l'e-mail sur ordinateur, boutons *Écrire* (mailto) et *Appeler* sur mobile
 - **Démo en ligne** du projet Streaming Explorer, sur ordinateur comme sur mobile
-- **Thème clair / sombre** automatique selon les préférences du système (variables CSS)
+- **Thème clair / sombre** selon les préférences du système, ou au choix du visiteur, qui est mémorisé (variables CSS)
 - **Documentation d'API simulée** : réponses JSON colorées, commandes `curl`, bouton *Try it out*
 - **Assistant (démo)** : réponses écrites à l'avance avec sources cliquables, comparaison d'une offre au profil, commande `ask` dans le terminal ; version IA (Spring Boot / Spring AI) en préparation
 - **Terminal** avec historique (↑ / ↓) et autocomplétion (Tab)
@@ -57,12 +57,13 @@ La seule ressource externe est Google Fonts, avec des polices de repli système.
 
 ```
 index.html   Structure des deux modes
-style.css    Version classique et interrupteur de mode
+style.css    Version classique et bouton du mode dev
+barre.*      Barre du haut : thème clair ou sombre, menu burger, progression de lecture
 scene.css, scene.js   Scène IA animée de l'en-tête
 fond.css, fond.js     Fond vivant : grille de points et ondes
 formes.js    Formes géométriques et remplissage du bloc contact
 titre.js     Intitulé de poste écrit comme du code
-script.js    Animations, bascule de mode, retour en haut
+script.js    Animations et bascule de mode
 dev.css      Styles du mode développeur, isolés sous #dev
 assistant.js, assistant.css   Assistant (démo), sans appel à un modèle
 dev.js       API simulée, logs de démarrage et terminal
