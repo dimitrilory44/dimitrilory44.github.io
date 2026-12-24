@@ -69,8 +69,8 @@
 
 /* Menu burger : le rond de l'en-tête, centré sur le bouton, s'étend jusqu'à recouvrir toute la page, la barre reste au-dessus */
 @media (max-width: 720px) {
-  /* Le rond (.s1) : même centre et même couleur que le menu, immobile, et assez petit pour ne pas passer sous le nom */
-  .s1 { width: 15rem; height: 15rem; right: calc(1.8rem - 7.5rem); top: calc(1.875rem - 7.5rem); background: var(--menu-bg); opacity: 1; transform: none !important; }
+  /* Le rond (.s1) : même centre et même couleur que le menu fermé, immobile, et assez petit pour ne pas passer sous le nom */
+  .s1 { width: 15rem; height: 15rem; right: calc(1.8rem - 7.5rem); top: calc(1.875rem - 7.5rem); background: var(--menu-rond); opacity: 1; transform: none !important; }
   /* En haut de page, les icônes sont posées sur le rond */
   .nav:not(.defile) .nav-icone { --ink: var(--menu-fg); --accent: var(--menu-accent); --accent-soft: color-mix(in srgb, var(--menu-fg) 10%, transparent); }
   .burger:not([hidden]) { display: grid; margin-right: -0.6rem; }
@@ -86,13 +86,13 @@
   .nav-brand, .nav-icone { z-index: 1; }
   .nav-brand { position: relative; }
   .nav-menu {
-    position: fixed; inset: 0; margin: 0; overflow-y: auto; background: var(--menu-bg);
+    position: fixed; inset: 0; margin: 0; overflow-y: auto; background: var(--menu-rond);
     --centre: calc(100% - 1.8rem) 1.875rem; /* centre du bouton */ --rond: 7.5rem;
     padding: calc(var(--barre) + env(safe-area-inset-top, 0px) + 1rem) max(24px, env(safe-area-inset-right, 0px)) 2rem max(24px, env(safe-area-inset-left, 0px));
     visibility: hidden; clip-path: circle(var(--rond) at var(--centre));
-    transition: clip-path 0.45s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.45s;
+    transition: clip-path 0.45s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.12s ease, visibility 0s linear 0.45s;
   }
-  .nav-menu.ouvert { visibility: visible; clip-path: circle(calc(100vh + 100vw) at var(--centre)); transition: clip-path 0.7s cubic-bezier(0.5, 0, 0.2, 1); }
+  .nav-menu.ouvert { visibility: visible; background: var(--menu-bg); clip-path: circle(calc(100vh + 100vw) at var(--centre)); transition: clip-path 0.7s cubic-bezier(0.5, 0, 0.2, 1), background-color 0.4s ease 0.35s; }
   .nav.defile .nav-menu { --rond: 0rem; } /* page défilée : le rond n'est plus à l'écran, le cercle part du bouton */
   /* Formes du menu (formes.js) : elles se tracent à l'ouverture, puis flottent derrière les liens */
   .menu-formes { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }

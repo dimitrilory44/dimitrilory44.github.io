@@ -11,7 +11,8 @@
   --accent-soft: #cfe6db;
   --warm: #8a5100;
   --warm-soft: #f5e7d0;
-  --menu-bg: #ffffff; /* menu burger et son rond : blanc comme les cartes, bleu nuit en thème sombre */
+  --menu-bg: #ffffff; /* menu burger ouvert : blanc comme les cartes, bleu nuit en thème sombre */
+  --menu-rond: #b9ddcd; /* rond fermé : il prend la couleur du menu en grandissant */
   --menu-fg: #142029;
   --menu-accent: #1d6b58;
   --menu-accent-ink: #ffffff;
@@ -28,7 +29,7 @@
   :root:not([data-theme="light"]) {
     --bg: #10171c; --bg-tint: #141d23; --surface: #1a252c; --ink: #e6eae4; --muted: #9ba6ac;
     --line: #2b3840; --accent: #5cc6a6; --accent-ink: #0c1a15; --accent-soft: #1b3730;
-    --warm: #e6a84a; --warm-soft: #3a2c17; --menu-bg: #1d2a31; --menu-fg: #eef2ec; --menu-accent: #5cc6a6; --menu-accent-ink: #0c1a15; --plein: #1d6b58; --plein-icone: #a5e3cf;
+    --warm: #e6a84a; --warm-soft: #3a2c17; --menu-bg: #1d2a31; --menu-rond: #1d2a31; --menu-fg: #eef2ec; --menu-accent: #5cc6a6; --menu-accent-ink: #0c1a15; --plein: #1d6b58; --plein-icone: #a5e3cf;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.6); --shadow-carte: none;
     color-scheme: dark;
   }
@@ -36,7 +37,7 @@
 :root[data-theme="dark"] {
   --bg: #10171c; --bg-tint: #141d23; --surface: #1a252c; --ink: #e6eae4; --muted: #9ba6ac;
   --line: #2b3840; --accent: #5cc6a6; --accent-ink: #0c1a15; --accent-soft: #1b3730;
-  --warm: #e6a84a; --warm-soft: #3a2c17; --menu-bg: #1d2a31; --menu-fg: #eef2ec; --menu-accent: #5cc6a6; --menu-accent-ink: #0c1a15; --plein: #1d6b58; --plein-icone: #a5e3cf;
+  --warm: #e6a84a; --warm-soft: #3a2c17; --menu-bg: #1d2a31; --menu-rond: #1d2a31; --menu-fg: #eef2ec; --menu-accent: #5cc6a6; --menu-accent-ink: #0c1a15; --plein: #1d6b58; --plein-icone: #a5e3cf;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.6); --shadow-carte: none;
   color-scheme: dark;
 }
