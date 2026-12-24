@@ -25,7 +25,7 @@
       return { top: r.top + sy, bottom: r.bottom + sy, h: Math.min(r.height, 1100), left: i % 2 === 1, hero: i === 0, dark: el.id === "contact" };
     });
     // Textes posés directement sur le fond : les points y restent discrets
-    texts = [...page.querySelectorAll(".hero-text > *, section .eyebrow, section h2, .when, .job-compact .what, .projects-more, .contact-lead, footer .wrap")].map((el) => {
+    texts = [...page.querySelectorAll(".hero-text > *, section .eyebrow, section h2, .when, .job-compact .what, .projects-more, .path-intro, .path-next h3, .path-steps li, .contact-lead, footer .wrap")].map((el) => {
       const g = document.createRange(); g.selectNodeContents(el);
       const r = g.getBoundingClientRect();
       return [r.left - 14, r.top + sy - 10, r.right + 14, r.bottom + sy + 10];

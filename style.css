@@ -306,6 +306,22 @@ h3 { font-family: var(--font-display); font-size: 1.2rem; letter-spacing: -0.01e
 .mock-layers span { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: 0.8rem; align-items: baseline; padding: 0.6rem 0.85rem; border-radius: 8px; background: var(--surface); font-size: 0.85rem; line-height: 1.4; }
 .mock-layers b { font-weight: 600; color: var(--accent); }
 
+/* Parcours AI Engineer : projet terminé en carte, projets à venir en liste discrète */
+.mock-photo { position: relative; display: block; aspect-ratio: 4 / 3; margin: 0; padding: 0; overflow: hidden; }
+.mock-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mock-photo figcaption { position: absolute; left: 0.7rem; bottom: 0.7rem; padding: 0.15rem 0.6rem; border-radius: 999px; background: rgba(20, 32, 41, 0.82); color: #fff; font-size: 0.75rem; }
+.path-intro { text-wrap: pretty; margin: -1.2rem 0 2rem; max-width: 42rem; color: var(--muted); }
+.path-intro strong { color: var(--ink); font-weight: 600; }
+.path-next { margin-top: 2.2rem; }
+.path-next h3 { margin-bottom: 1rem; }
+.path-next small { margin-left: 0.4rem; font-family: var(--font-body); font-size: 0.85rem; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+.path-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+@media (max-width: 720px) { .path-steps { grid-template-columns: 1fr; } }
+.path-steps > li { border-top: 2px dashed var(--line); padding-top: 0.9rem; }
+.path-steps b { display: block; margin-bottom: 0.4rem; font-size: 0.87rem; font-weight: 600; color: var(--accent); }
+.path-steps ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; font-size: 0.93rem; color: var(--muted); }
+.path-steps strong { color: var(--ink); font-weight: 600; }
+
 /* Formation */
 .edu { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 @media (max-width: 720px) { .edu { grid-template-columns: 1fr; } }

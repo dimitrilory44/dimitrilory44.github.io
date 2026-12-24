@@ -12,8 +12,8 @@ Un seul site, deux lectures : une version claire pour les recruteurs, et un **mo
 
 ## Deux modes, un seul site
 
-- **Version classique** : scène animée de travail avec un agent IA, poste recherché, chiffres clés, compétences, frise du parcours, projets, formation et contact, avec le CV et le dossier de compétences à télécharger. Pensée pour être comprise en une minute.
-- **Mode développeur** : le portfolio démarre comme une application Spring Boot (bannière ASCII et logs de démarrage qui retracent le parcours), puis le profil se consulte comme une **API documentée façon Swagger** (`GET /api/v1/profile`, `/skills`, `/experiences`, `/projects`, `/education`, `GET /actuator/health` et `POST /api/v1/hire`). Un **terminal interactif** permet aussi de taper des commandes (`help`, `whoami`, `skills`, `experience`, `projects`, `education`, `contact`, `cv`, `clear`… et une commande cachée).
+- **Version classique** : scène animée de travail avec un agent IA, poste recherché, chiffres clés, compétences, frise du parcours, projets, parcours AI Engineer, formation et contact, avec le CV et le dossier de compétences à télécharger. Pensée pour être comprise en une minute.
+- **Mode développeur** : le portfolio démarre comme une application Spring Boot (bannière ASCII et logs de démarrage qui retracent le parcours), puis le profil se consulte comme une **API documentée façon Swagger** (`GET /api/v1/profile`, `/skills`, `/experiences`, `/projects`, `/education`, `/education/projects`, `GET /actuator/health` et `POST /api/v1/hire`). Un **terminal interactif** permet aussi de taper des commandes (`help`, `whoami`, `skills`, `experience`, `projects`, `education`, `contact`, `cv`, `clear`… et une commande cachée).
 
 La bascule se fait par un interrupteur dans la navigation. L'ancre `#dev` permet de partager directement le mode développeur.
 
