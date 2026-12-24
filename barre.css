@@ -71,9 +71,9 @@
 @media (max-width: 720px) {
   .burger:not([hidden]) { display: grid; margin-right: -0.6rem; }
   .menu-plein { overflow: hidden; }
-  /* Menu ouvert : bleu nuit de la section contact et touches d'ambre, dans les deux thèmes */
+  /* Menu ouvert : bleu nuit de la section contact et touches de bleu clair, dans les deux thèmes (l'ambre est réservé à l'IA) */
   .menu-plein .nav {
-    z-index: 25; --ink: var(--contact-fg); --accent: #f0b458; --accent-ink: #142029; --warm: #f0b458;
+    z-index: 25; --ink: var(--contact-fg); --accent: #a9cdea; --accent-ink: #142029; --warm: #a9cdea;
     --accent-soft: rgba(255, 255, 255, 0.1); --line: rgba(255, 255, 255, 0.2); --surface: rgba(255, 255, 255, 0.08);
   }
   /* À la fermeture, les icônes attendent que le cercle les ait dépassées pour reprendre leur couleur */
