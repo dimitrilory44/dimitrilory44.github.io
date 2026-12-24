@@ -1,8 +1,8 @@
 /* Fond vivant : une seule grille de points pour toute la page, dessinée sur un canvas fixe (fond.js).
    Elle passe au-dessus des fonds de section et derrière les contenus. */
 .fond { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-/* Ordre des couches : fond de section, formes, points, contenu */
-#classic > section { position: relative; overflow: clip; }
+/* Ordre des couches : fond de section, formes, points, contenu. Le panneau de l'assistant est aussi une section, mais il reste fixé à l'écran */
+#classic > section:not(.as-panel) { position: relative; overflow: clip; }
 #classic > .hero > .wrap, #classic > section > .wrap, #classic > footer { position: relative; z-index: 2; }
 
 /* Formes géométriques : elles se tracent à l'arrivée de la section, puis flottent lentement */

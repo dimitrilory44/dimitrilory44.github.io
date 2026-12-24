@@ -20,7 +20,7 @@
     colors = { me: v("--accent"), ai: v("--warm"), contact: "#5cc6a6" };
     const sy = scrollY;
     // Une zone par section : la grille est plus dense à droite, puis à gauche, en alternance
-    zones = [...page.querySelectorAll(":scope > .hero, :scope > section, :scope > footer")].map((el, i) => {
+    zones = [...page.querySelectorAll(":scope > .hero, :scope > section:not(.as-panel), :scope > footer")].map((el, i) => {
       const r = el.getBoundingClientRect();
       return { top: r.top + sy, bottom: r.bottom + sy, h: Math.min(r.height, 1100), left: i % 2 === 1, hero: i === 0, dark: el.id === "contact" };
     });
@@ -120,7 +120,7 @@
     const r = e.target.getBoundingClientRect();
     wave(r.left, r.top + r.height / 2, "me", 0, 0.75);
   }), { rootMargin: "0px 0px -25% 0px" });
-  page.querySelectorAll(":scope > section h2").forEach((h) => arrive.observe(h));
+  page.querySelectorAll(":scope > section:not(.as-panel) h2").forEach((h) => arrive.observe(h));
 
   const sizes = new ResizeObserver(measure);
   sizes.observe(canvas); sizes.observe(page);
