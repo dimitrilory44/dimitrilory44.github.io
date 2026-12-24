@@ -31,7 +31,7 @@ La seule ressource externe est Google Fonts, avec des polices de repli système.
 - **Scène IA dans l'en-tête** : un échange de démonstration avec un agent (demande, tests proposés, cas oublié repéré, validation), avec pause et relecture ; rien n'est envoyé à un modèle
 - **Squelette de chargement** affiché pendant le chargement de la page
 - **Apparition progressive des blocs** au défilement (`IntersectionObserver`), sans jamais masquer ce qui est déjà visible à l'ouverture
-- **Nom et intitulé écrits comme du code** à l'ouverture, sans décalage de la mise en page
+- **Intitulé de poste écrit comme du code** à l'ouverture, sans décalage de la mise en page
 - **Fond vivant** sur toute la page : une grille de points (`canvas`) qui réagit au curseur, aux réponses de la scène IA et à l'arrivée des sections ; rien n'est redessiné au repos
 - **Formes géométriques** qui se tracent puis flottent lentement, et **effet de remplissage** sur le bloc contact
 - **Effet parallax** dans l'en-tête (`requestAnimationFrame`)
@@ -60,7 +60,7 @@ style.css    Version classique et interrupteur de mode
 scene.css, scene.js   Scène IA animée de l'en-tête
 fond.css, fond.js     Fond vivant : grille de points et ondes
 formes.js    Formes géométriques et remplissage du bloc contact
-titre.js     Nom et intitulé écrits comme du code
+titre.js     Intitulé de poste écrit comme du code
 script.js    Animations, bascule de mode, retour en haut
 dev.css      Styles du mode développeur, isolés sous #dev
 assistant.js, assistant.css   Assistant (démo), sans appel à un modèle

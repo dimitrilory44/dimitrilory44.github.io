@@ -73,7 +73,7 @@
   if (reduce.matches) { t = END; render(t); text(); }
   else {
     render(0); text();
-    // Démarre quand la scène est visible, une fois le nom et l'intitulé écrits
+    // Démarre quand la scène est visible, une fois l'intitulé écrit
     const io = new IntersectionObserver((es) => {
       if (es.some((e) => e.isIntersecting)) { io.disconnect(); Promise.resolve(window.titreFini).then(() => setTimeout(() => { if (t === 0) play(); }, 500)); }
     }, { threshold: 0.3 });
