@@ -20,6 +20,8 @@
     ["parcours", "triangle", "gauche", 40, "72%", "5rem", "verte", 30, 30],
     ["projets", "triangle", "droite", 50, "3.8rem", "5rem", "", 26, 25],
     ["projets", "hexagone", "droite", -80, "56%", "8.5rem", "pleine verte", 30, 30],
+    ["parcours-ia", "cercle", "droite", 40, "0.6rem", "4rem", "verte", 28, 0],
+    ["parcours-ia", "carre", "gauche", -70, "58%", "6.5rem", "pleine", 26, 35],
     ["formation", "arc", "droite", 40, "2rem", "5.5rem", "verte", 28, -20],
     ["formation", "carre", "gauche", -60, "60%", "5.5rem", "", 24, 40],
     ["contact", "cercle", "gauche", -150, "56%", "15rem", "pleine", 30, 0],
