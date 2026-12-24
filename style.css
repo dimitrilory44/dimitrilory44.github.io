@@ -24,6 +24,8 @@
   --radius: 14px;
   --shadow: 0 1px 2px rgba(20, 32, 41, 0.08), 0 10px 24px -10px rgba(20, 32, 41, 0.26);
   --shadow-carte: var(--shadow);
+  --dev-bg: #eef2ec; /* fond du mode développeur et de la transition entre les modes */
+  --dev-trait: #17704a;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -31,6 +33,7 @@
     --line: #2b3840; --accent: #5cc6a6; --accent-ink: #0c1a15; --accent-soft: #1b3730;
     --warm: #e6a84a; --warm-soft: #3a2c17; --menu-bg: #1d2a31; --menu-rond: #1d2a31; --menu-fg: #eef2ec; --menu-accent: #5cc6a6; --menu-accent-ink: #0c1a15; --plein: #1d6b58; --plein-icone: #a5e3cf;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.6); --shadow-carte: none;
+    --dev-bg: #0b0f14; --dev-trait: #49cc90;
     color-scheme: dark;
   }
 }
@@ -39,6 +42,7 @@
   --line: #2b3840; --accent: #5cc6a6; --accent-ink: #0c1a15; --accent-soft: #1b3730;
   --warm: #e6a84a; --warm-soft: #3a2c17; --menu-bg: #1d2a31; --menu-rond: #1d2a31; --menu-fg: #eef2ec; --menu-accent: #5cc6a6; --menu-accent-ink: #0c1a15; --plein: #1d6b58; --plein-icone: #a5e3cf;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.6); --shadow-carte: none;
+  --dev-bg: #0b0f14; --dev-trait: #49cc90;
   color-scheme: dark;
 }
 
@@ -67,7 +71,7 @@ h1, h2, h3 { text-wrap: balance; }
 /* Bande sous l'encoche du téléphone, en mode développeur ; la barre du haut est dans barre.css */
 html[data-mode="dev"] body::before {
   content: ""; position: fixed; inset: 0 0 auto;
-  height: env(safe-area-inset-top, 0px); z-index: 10; background: #0b0f14;
+  height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--dev-bg);
 }
 
 /* Boutons */
@@ -426,13 +430,13 @@ html.is-loading body { overflow: hidden; }
 @media (max-width: 720px) { .nav:not(.defile) ~ .mode-switch { opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0s linear 0.25s; } }
 @media (max-width: 560px) { .mode-switch { right: calc(1.35rem + env(safe-area-inset-right, 0px)); } }
 
-html[data-mode="dev"] body { background: #0b0f14; }
+html[data-mode="dev"] body { background: var(--dev-bg); }
 
 /* Transition entre les modes : un balayage façon écran cathodique */
-.mode-flash { position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: 0; background: #0b0f14; }
+.mode-flash { position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: 0; background: var(--dev-bg); }
 .mode-flash::after {
   content: ""; position: absolute; left: 0; right: 0; height: 3px; top: 0;
-  background: #49cc90; box-shadow: 0 0 24px 6px rgba(73, 204, 144, 0.6);
+  background: var(--dev-trait); box-shadow: 0 0 24px 6px color-mix(in srgb, var(--dev-trait) 60%, transparent);
 }
 html.switching .mode-flash { animation: flash 0.55s ease forwards; }
 html.switching .mode-flash::after { animation: scan 0.55s ease-in-out forwards; }
