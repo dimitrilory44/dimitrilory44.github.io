@@ -19,6 +19,8 @@ const SOURCES = {
   digiwin: { label: "Digiwin", find: job("Digiwin") },
   streaming: { label: "Streaming Explorer", find: one("#projet-streaming") },
   assistant: { label: "Assistant IA du portfolio", find: one("#projet-assistant") },
+  segmentation: { label: "Segmentation de vêtements", find: one("#projet-segmentation") },
+  suite: { label: "Suite du parcours AI Engineer", find: one(".path-next") },
   formation: { label: "Formation AI Engineer", find: one(".edu-current") },
   contact: { label: "Contact", find: one(".contact-box") },
 };
@@ -42,9 +44,15 @@ const TOPICS = [
   { match: /microservice|micro-service|architecture|leasecom|kafka|kubernetes|argocd/g,
     text: "Chez Leasecom, il a participé à la refonte d'un outil de leasing en 10 microservices Java 17 / Spring Boot, avec une première mise en œuvre de Kafka et un déploiement sur Kubernetes via ArgoCD. Chez Kereis, il a travaillé sur des microservices Groovy / Micronaut.",
     sources: ["leasecom", "kereis"] },
+  { match: /segmentation|segformer|vetements?|hugging ?face|pytorch|vision/g,
+    text: "Dans sa formation AI Engineer, il a terminé un projet de segmentation de vêtements : le modèle pré-entraîné SegFormer (Hugging Face), exécuté en local avec PyTorch, isole chaque vêtement d'une photo. Il l'a évalué sur 50 photos annotées.",
+    sources: ["segmentation"], actions: [{ label: "Voir le code sur GitHub", href: "https://github.com/dimitrilory44/P02-requeter-services-ia" }] },
+  { match: /\brag\b|mlops|agents? ia|fine-?tuning/g,
+    text: "Le MLOps, un système RAG, un agent IA et le fine-tuning d'un LLM sont au programme de sa formation AI Engineer en 2027. Ces projets restent à venir.",
+    sources: ["suite", "formation"] },
   { match: /\bia\b|\bai\b|intelligence artificielle|formation|openclassrooms|machine learning|deep learning|python|copilot|claude|\bllm\b/g,
-    text: "Il développe déjà avec l'IA. Chez Kereis, il utilisait GitHub Copilot en mode agent pour les tests, la documentation et la revue de code, en relisant et validant chaque sortie. Il se sert aussi de Claude Code sur ses projets personnels. Depuis novembre 2026, il suit à temps plein la formation AI Engineer d'OpenClassrooms, dont les compétences sont en cours d'acquisition.",
-    sources: ["kereis", "assistant", "formation"] },
+    text: "Il développe déjà avec l'IA. Chez Kereis, il utilisait GitHub Copilot en mode agent pour les tests, la documentation et la revue de code, en relisant et validant chaque sortie. Il se sert aussi de Claude Code sur ses projets personnels. Depuis novembre 2026, il suit à temps plein la formation AI Engineer d'OpenClassrooms, dont les compétences sont en cours d'acquisition ; il y a déjà terminé un projet de segmentation de vêtements.",
+    sources: ["kereis", "segmentation", "formation"] },
   { match: /\btests?\b|\btdd\b|qualite|couverture|junit|fiab/g,
     text: "Les tests font partie de ses missions : 95 % de couverture en TDD chez Sopra Steria, tests unitaires et d'intégration chez Kereis, JUnit et Mockito sur Task Manager.",
     sources: ["sopra", "kereis", "taskmanager"] },
@@ -142,8 +150,8 @@ const OFFER_SKILLS = [
   ["Docker", /docker/, "competences"], ["PostgreSQL / MySQL", /postgres|mysql/, "competences"], ["Oracle", /\boracle\b/, "eid"],
   ["Scrum / Kanban", /scrum|kanban|\bagile\b/, "competences"],
 ];
-const OFFER_LEARNING = [["Python", /python/], ["Machine learning", /machine learning|apprentissage automatique/], ["Deep learning", /deep learning/], ["Intégration de l'IA", /\bia\b|\bai\b|\bllms?\b|intelligence artificielle/]];
-const OFFER_MISSING = [["RAG", /\brag\b/], ["LangChain", /langchain/], ["MLOps", /mlops|llmops/], ["React", /\breact\b/], ["Node.js", /node\.?js/], ["C# / .NET", /c#|\.net\b/], ["PHP", /\bphp\b/], ["Go", /\bgolang\b/], ["Azure", /\bazure\b/], ["Google Cloud", /\bgcp\b|google cloud/], ["Terraform", /terraform/], ["Jenkins", /jenkins/], ["MongoDB", /mongo/], ["Elasticsearch", /elastic/], ["Kotlin", /\bkotlin\b/], ["Rust", /\brust\b/], ["C++", /\bc\+\+/], ["Ruby", /\bruby\b/], ["Django", /django/], ["NestJS", /nest\.?js/], ["Next.js", /next\.?js/], ["GraphQL", /graphql/], ["RabbitMQ", /rabbitmq/], ["Redis", /\bredis\b/], ["Ansible", /ansible/]];
+const OFFER_LEARNING = [["Python", /python/], ["Machine learning", /machine learning|apprentissage automatique/], ["Deep learning", /deep learning/], ["Intégration de l'IA", /\bia\b|\bai\b|\bllms?\b|intelligence artificielle/], ["RAG", /\brag\b/], ["MLOps", /mlops|llmops/]];
+const OFFER_MISSING = [["LangChain", /langchain/], ["React", /\breact\b/], ["Node.js", /node\.?js/], ["C# / .NET", /c#|\.net\b/], ["PHP", /\bphp\b/], ["Go", /\bgolang\b/], ["Azure", /\bazure\b/], ["Google Cloud", /\bgcp\b|google cloud/], ["Terraform", /terraform/], ["Jenkins", /jenkins/], ["MongoDB", /mongo/], ["Elasticsearch", /elastic/], ["Kotlin", /\bkotlin\b/], ["Rust", /\brust\b/], ["C++", /\bc\+\+/], ["Ruby", /\bruby\b/], ["Django", /django/], ["NestJS", /nest\.?js/], ["Next.js", /next\.?js/], ["GraphQL", /graphql/], ["RabbitMQ", /rabbitmq/], ["Redis", /\bredis\b/], ["Ansible", /ansible/]];
 
 function analyzeOffer(offer) {
   const t = norm(stripLinks(offer));
@@ -327,7 +335,7 @@ function offerSummary(r) {
   const s = (n) => (n > 1 ? "s" : "");
   const parts = [];
   if (r.strong.length) parts.push(`${r.strong.length} déjà pratiquée${s(r.strong.length)}`);
-  if (r.learning.length) parts.push(`${r.learning.length} en cours de formation`);
+  if (r.learning.length) parts.push(`${r.learning.length} au programme de sa formation`);
   if (r.missing.length) parts.push(`${r.missing.length} non mentionnée${s(r.missing.length)} sur le site`);
   const total = r.strong.length + r.learning.length + r.missing.length;
   return `${total} compétence${s(total)} reconnue${s(total)} dans l'offre : ${parts.join(", ")}.`;
@@ -346,7 +354,7 @@ function offerReport(r) {
     "Dimitri Lory · comparaison avec votre offre",
     offerSummary(r),
     r.strong.length && `Déjà pratiqué : ${r.strong.map(withProof).join(", ")}`,
-    r.learning.length && `En cours de formation : ${r.learning.join(", ")}`,
+    r.learning.length && `Au programme de sa formation : ${r.learning.join(", ")}`,
     r.missing.length && `Non mentionné sur le site : ${r.missing.join(", ")}`,
     "Comparaison automatique par mots-clés, à confirmer en entretien.",
     "Disponible à l'été 2027 · lorydim44@gmail.com",
@@ -398,7 +406,7 @@ function compare(offer) {
       b.append(g);
     };
     group("Déjà pratiqué", "is-strong", r.strong.map((s) => sourceButton(s.source, s.label)));
-    group("En cours de formation", "is-learning", r.learning.map((t) => el("span", "as-tag", t)));
+    group("Au programme de sa formation", "is-learning", r.learning.map((t) => el("span", "as-tag", t)));
     group("Non mentionné sur le site", "is-missing", r.missing.map((t) => el("span", "as-tag", t)));
     b.append(el("p", "as-note", "Comparaison par mots-clés : seules les technologies reconnues apparaissent. Cliquez sur un point fort pour voir la preuve."), copyButton(offerReport(r)));
   }, long ? offer : null);

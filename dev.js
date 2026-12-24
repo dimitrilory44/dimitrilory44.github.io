@@ -62,6 +62,13 @@ const PROJECTS = [
     description: "Ce site, mode dev compris : développé en pilotant Claude Code en agent. Je cadre et découpe le besoin, l'agent implémente, je relis et valide chaque changement." },
 ];
 
+const TRAINING = [
+  { name: "segmentation-vetements", status: "DONE", stack: ["Python", "Hugging Face", "PyTorch", "pandas", "Jupyter"],
+    description: "Isoler chaque vêtement d'une photo avec le modèle pré-entraîné SegFormer, exécuté en local et évalué sur 50 photos annotées. Code : github.com/dimitrilory44/P02-requeter-services-ia" },
+  { name: "suite-du-parcours", status: "PLANNED", stack: ["MLOps", "RAG", "Agent IA", "Fine-tuning"],
+    description: "Au programme jusqu'à l'été 2027 : machine learning, déploiement de modèles, MLOps, système RAG, agent IA et fine-tuning d'un LLM." },
+];
+
 const EDUCATION = [
   { year: 2026, title: "AI Engineer", school: "OpenClassrooms", status: "IN_PROGRESS", expectedEnd: "été 2027" },
   { year: 2021, title: "Formation développeur web", school: "OpenClassrooms" },
@@ -89,6 +96,7 @@ const GROUPS = [
     { method: "get", path: "/api/v1/experiences", summary: "Expériences professionnelles", open: true, body: EXPERIENCES },
     { method: "get", path: "/api/v1/skills", summary: "Compétences techniques", body: SKILLS },
     { method: "get", path: "/api/v1/education", summary: "Formation", body: EDUCATION },
+    { method: "get", path: "/api/v1/education/projects", summary: "Projets de la formation AI Engineer", body: TRAINING },
   ]},
   { tag: "lab-controller", desc: "Projets personnels", ops: [
     { method: "get", path: "/api/v1/projects", summary: "Projets personnels", body: PROJECTS },
@@ -232,7 +240,10 @@ const COMMANDS = {
   skills: () => Object.entries(SKILLS).map(([k, v]) => [`${k.padEnd(9)} ${v.join(", ")}`, "out"]),
   experience: () => EXPERIENCES.map((x) => [`${x.from} → ${x.to}  ${x.role} @ ${x.company}`, "out"]),
   projects: () => PROJECTS.flatMap((p) => [[`● ${p.name} [${p.status}]`, "ok"], [`  ${p.description}`, "out"]]),
-  education: () => EDUCATION.map((e) => [`${e.year}  ${e.title} — ${e.school}${e.expectedEnd ? ` (en cours, fin visée : ${e.expectedEnd})` : ""}`, "out"]),
+  education: () => [
+    ...EDUCATION.map((e) => [`${e.year}  ${e.title} — ${e.school}${e.expectedEnd ? ` (en cours, fin visée : ${e.expectedEnd})` : ""}`, "out"]),
+    ...TRAINING.flatMap((p) => [[`● ${p.name} [${p.status}]`, "ok"], [`  ${p.description}`, "out"]]),
+  ],
   contact: () => [
     [`email     ${CONTACT.email}`, "out"],
     [`phone     ${CONTACT.phone}`, "out"],
