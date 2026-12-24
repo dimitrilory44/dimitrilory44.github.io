@@ -13,7 +13,6 @@
   --warm-soft: #f5e7d0;
   --contact-bg: #142029;
   --contact-fg: #eef2ec;
-  --cercle: #d3e0ea; /* grand cercle de l'en-tête : bleu pâle, assorti au menu burger */
   --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --font-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
@@ -24,7 +23,7 @@
   :root:not([data-theme="light"]) {
     --bg: #10171c; --bg-tint: #141d23; --surface: #1a252c; --ink: #e6eae4; --muted: #9ba6ac;
     --line: #2b3840; --accent: #5cc6a6; --accent-ink: #0c1a15; --accent-soft: #1b3730;
-    --warm: #e6a84a; --warm-soft: #3a2c17; --contact-bg: #1d2a31; --contact-fg: #eef2ec; --cercle: #25394a;
+    --warm: #e6a84a; --warm-soft: #3a2c17; --contact-bg: #1d2a31; --contact-fg: #eef2ec;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
     color-scheme: dark;
   }
@@ -32,7 +31,7 @@
 :root[data-theme="dark"] {
   --bg: #10171c; --bg-tint: #141d23; --surface: #1a252c; --ink: #e6eae4; --muted: #9ba6ac;
   --line: #2b3840; --accent: #5cc6a6; --accent-ink: #0c1a15; --accent-soft: #1b3730;
-  --warm: #e6a84a; --warm-soft: #3a2c17; --contact-bg: #1d2a31; --contact-fg: #eef2ec; --cercle: #25394a;
+  --warm: #e6a84a; --warm-soft: #3a2c17; --contact-bg: #1d2a31; --contact-fg: #eef2ec;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
   color-scheme: dark;
 }
@@ -343,9 +342,9 @@ footer .wrap { padding-block: 1.8rem; display: flex; justify-content: space-betw
 .hero-decor { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .hero-decor > * { position: absolute; will-change: transform; }
 .shape { border-radius: 50%; }
-.s1 { width: 28rem; height: 28rem; right: -8rem; top: -10rem; background: var(--cercle); opacity: 0.7; }
-.s2 { width: 9rem; height: 9rem; left: 46%; top: 62%; border: 2px solid var(--warm); opacity: 0.35; }
-.s3 { width: 3.2rem; height: 3.2rem; right: 6%; bottom: 18%; border-radius: 12px; background: var(--warm-soft); transform-origin: center; }
+.s1 { width: 28rem; height: 28rem; right: -8rem; top: -10rem; background: var(--accent-soft); opacity: 0.7; }
+.s2 { width: 9rem; height: 9rem; left: 46%; top: 62%; border: 2px solid var(--accent); opacity: 0.35; }
+.s3 { width: 3.2rem; height: 3.2rem; right: 6%; bottom: 18%; border-radius: 12px; background: var(--accent-soft); transform-origin: center; }
 @media (max-width: 860px) { .s1 { width: 18rem; height: 18rem; right: -7rem; top: -6rem; } .s2 { display: none; } }
 [data-speed], [data-rel] { will-change: transform; }
 .mock { overflow: hidden; }
