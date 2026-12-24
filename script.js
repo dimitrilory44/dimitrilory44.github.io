@@ -42,6 +42,16 @@ const observer = new IntersectionObserver(
 );
 sections.forEach((s) => s && observer.observe(s));
 
+// Barre de navigation : le logo reste seul tant que le grand nom de l'en-tête est visible
+const brand = document.querySelector(".nav-brand");
+const heroName = document.querySelector(".hero h1");
+if (brand && heroName && "IntersectionObserver" in window) {
+  new IntersectionObserver(
+    (entries) => brand.classList.toggle("logo-seul", entries[entries.length - 1].isIntersecting),
+    { rootMargin: "-60px 0px 0px 0px" } // hauteur de la barre, qui recouvre le haut de la page
+  ).observe(heroName);
+}
+
 // Année du pied de page
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
