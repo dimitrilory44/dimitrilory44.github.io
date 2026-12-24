@@ -87,6 +87,10 @@ python -m http.server 8000
 
 puis ouvrir http://localhost:8000.
 
+## Mettre en ligne
+
+Les adresses des fichiers `.css` et `.js` portent un numéro dans `index.html` (`style.css?v=14`). Il faut l'augmenter partout quand l'un d'eux change, sinon le navigateur d'un visiteur peut mélanger anciens et nouveaux fichiers pendant une dizaine de minutes.
+
 ## Contact
 
 - LinkedIn : https://www.linkedin.com/in/dimitri-lory
