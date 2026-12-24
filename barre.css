@@ -67,18 +67,18 @@
 .burger[aria-expanded="true"] path:nth-child(2) { opacity: 0; }
 .burger[aria-expanded="true"] path:nth-child(3) { transform: rotate(-45deg) translateY(-5px); }
 
-/* Menu burger : le rond bleu nuit de l'en-tête, centré sur le bouton, s'étend jusqu'à recouvrir toute la page, la barre reste au-dessus */
+/* Menu burger : le rond de l'en-tête, centré sur le bouton, s'étend jusqu'à recouvrir toute la page, la barre reste au-dessus */
 @media (max-width: 720px) {
-  /* Le rond (.s1) : même centre et même couleur que le menu, immobile, et assez petit pour ne pas passer sous le nom */
-  .s1 { width: 15rem; height: 15rem; right: calc(1.8rem - 7.5rem); top: calc(1.875rem - 7.5rem); background: var(--contact-bg); opacity: 1; transform: none !important; }
+  /* Le rond (.s1) : même centre et même couleur que le menu fermé, immobile, et assez petit pour ne pas passer sous le nom */
+  .s1 { width: 15rem; height: 15rem; right: calc(1.8rem - 7.5rem); top: calc(1.875rem - 7.5rem); background: var(--menu-rond); opacity: 1; transform: none !important; }
   /* En haut de page, les icônes sont posées sur le rond */
-  .nav:not(.defile) .nav-icone { --ink: var(--contact-fg); --accent: #5cc6a6; --accent-soft: rgba(255, 255, 255, 0.1); }
+  .nav:not(.defile) .nav-icone { --ink: var(--menu-fg); --accent: var(--menu-accent); --accent-soft: color-mix(in srgb, var(--menu-fg) 10%, transparent); }
   .burger:not([hidden]) { display: grid; margin-right: -0.6rem; }
   .menu-plein { overflow: hidden; }
-  /* Menu ouvert : bleu nuit de la section contact et vert clair du site, dans les deux thèmes */
+  /* Menu ouvert : ses couleurs suivent le thème (--menu-… dans style.css) */
   .menu-plein .nav {
-    z-index: 25; --ink: var(--contact-fg); --accent: #5cc6a6; --accent-ink: #0c1a15;
-    --accent-soft: rgba(255, 255, 255, 0.1); --line: rgba(255, 255, 255, 0.2); --surface: rgba(255, 255, 255, 0.08);
+    z-index: 25; --ink: var(--menu-fg); --accent: var(--menu-accent); --accent-ink: var(--menu-accent-ink);
+    --accent-soft: color-mix(in srgb, var(--menu-fg) 10%, transparent); --line: color-mix(in srgb, var(--menu-fg) 20%, transparent); --surface: color-mix(in srgb, var(--menu-fg) 8%, transparent);
   }
   /* À la fermeture, les icônes attendent que le cercle les ait dépassées pour reprendre leur couleur */
   .nav-icone, .mono { transition: background 0.2s ease 0.2s, color 0.2s ease 0.2s, border-color 0.2s ease 0.2s; }
@@ -86,17 +86,17 @@
   .nav-brand, .nav-icone { z-index: 1; }
   .nav-brand { position: relative; }
   .nav-menu {
-    position: fixed; inset: 0; margin: 0; overflow-y: auto; background: var(--contact-bg);
+    position: fixed; inset: 0; margin: 0; overflow-y: auto; background: var(--menu-rond);
     --centre: calc(100% - 1.8rem) 1.875rem; /* centre du bouton */ --rond: 7.5rem;
     padding: calc(var(--barre) + env(safe-area-inset-top, 0px) + 1rem) max(24px, env(safe-area-inset-right, 0px)) 2rem max(24px, env(safe-area-inset-left, 0px));
     visibility: hidden; clip-path: circle(var(--rond) at var(--centre));
-    transition: clip-path 0.45s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.45s;
+    transition: clip-path 0.45s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.12s ease, visibility 0s linear 0.45s;
   }
-  .nav-menu.ouvert { visibility: visible; clip-path: circle(calc(100vh + 100vw) at var(--centre)); transition: clip-path 0.7s cubic-bezier(0.5, 0, 0.2, 1); }
+  .nav-menu.ouvert { visibility: visible; background: var(--menu-bg); clip-path: circle(calc(100vh + 100vw) at var(--centre)); transition: clip-path 0.7s cubic-bezier(0.5, 0, 0.2, 1), background-color 0.4s ease 0.35s; }
   .nav.defile .nav-menu { --rond: 0rem; } /* page défilée : le rond n'est plus à l'écran, le cercle part du bouton */
   /* Formes du menu (formes.js) : elles se tracent à l'ouverture, puis flottent derrière les liens */
   .menu-formes { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
-  .nav-menu .forme { color: #5cc6a6; opacity: 0.45; }
+  .nav-menu .forme { color: var(--menu-accent); opacity: 0.45; }
   .nav-menu .forme.pleine { opacity: 0.13; scale: 0; }
   .nav-menu.ouvert .forme.pleine { scale: 1; }
   .nav-menu.ouvert .forme.trace svg * { stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s ease 0.25s; }

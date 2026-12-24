@@ -1,42 +1,50 @@
 /* Layout : page de présentation lisible en 1 minute — en-tête + chiffres clés, puis sections alternées clair / teinté */
 :root {
-  --bg: #f6f7f4;
-  --bg-tint: #ebeee9;
+  --bg: #eef2ec;
+  --bg-tint: #dfe6de;
   --surface: #ffffff;
   --ink: #142029;
-  --muted: #59646d;
-  --line: #d8ddd6;
+  --muted: #4f5a63;
+  --line: #c3cdc2;
   --accent: #1d6b58;
   --accent-ink: #ffffff;
-  --accent-soft: #dcebe4;
-  --warm: #9a5b00;
+  --accent-soft: #cfe6db;
+  --warm: #8a5100;
   --warm-soft: #f5e7d0;
-  --contact-bg: #142029;
-  --contact-fg: #eef2ec;
+  --menu-bg: #ffffff; /* menu burger ouvert : blanc comme les cartes, bleu nuit en thème sombre */
+  --menu-rond: #b9ddcd; /* rond fermé : il prend la couleur du menu en grandissant */
+  --menu-fg: #142029;
+  --menu-accent: #1d6b58;
+  --menu-accent-ink: #ffffff;
+  --plein: #bfe0d1; /* remplissage du bloc contact, et ses icônes */
+  --plein-icone: #1d6b58;
   --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --font-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
   --radius: 14px;
-  --shadow: 0 1px 2px rgba(20, 32, 41, 0.06), 0 8px 24px -12px rgba(20, 32, 41, 0.18);
+  --shadow: 0 1px 2px rgba(20, 32, 41, 0.08), 0 10px 24px -10px rgba(20, 32, 41, 0.26);
+  --shadow-carte: var(--shadow);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #10171c; --bg-tint: #141d23; --surface: #1a252c; --ink: #e6eae4; --muted: #9ba6ac;
     --line: #2b3840; --accent: #5cc6a6; --accent-ink: #0c1a15; --accent-soft: #1b3730;
-    --warm: #e6a84a; --warm-soft: #3a2c17; --contact-bg: #1d2a31; --contact-fg: #eef2ec;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+    --warm: #e6a84a; --warm-soft: #3a2c17; --menu-bg: #1d2a31; --menu-rond: #1d2a31; --menu-fg: #eef2ec; --menu-accent: #5cc6a6; --menu-accent-ink: #0c1a15; --plein: #1d6b58; --plein-icone: #a5e3cf;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.6); --shadow-carte: none;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #10171c; --bg-tint: #141d23; --surface: #1a252c; --ink: #e6eae4; --muted: #9ba6ac;
   --line: #2b3840; --accent: #5cc6a6; --accent-ink: #0c1a15; --accent-soft: #1b3730;
-  --warm: #e6a84a; --warm-soft: #3a2c17; --contact-bg: #1d2a31; --contact-fg: #eef2ec;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  --warm: #e6a84a; --warm-soft: #3a2c17; --menu-bg: #1d2a31; --menu-rond: #1d2a31; --menu-fg: #eef2ec; --menu-accent: #5cc6a6; --menu-accent-ink: #0c1a15; --plein: #1d6b58; --plein-icone: #a5e3cf;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.6); --shadow-carte: none;
   color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
+/* Pendant le changement de thème (barre.js) : toutes les couleurs basculent en même temps */
+.change-theme *, .change-theme *::before, .change-theme *::after { transition: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 
@@ -132,6 +140,9 @@ section > .wrap { padding-block: 4.5rem; }
 .eyebrow { margin: 0 0 0.5rem; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.09em; color: var(--accent); }
 h2 { font-family: var(--font-display); font-size: clamp(1.8rem, 3.8vw, 2.5rem); letter-spacing: -0.025em; line-height: 1.12; margin: 0 0 2.2rem; max-width: 40rem; }
 h3 { font-family: var(--font-display); font-size: 1.2rem; letter-spacing: -0.01em; margin: 0; line-height: 1.3; }
+
+/* Ombre commune aux cartes, en thème clair seulement : elle les détache du fond */
+.stats, .feature, .skill-group, .job:not(.job-compact) .what, .edu li, .contact-box { box-shadow: var(--shadow-carte); }
 
 /* Atouts */
 .cards-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
@@ -314,27 +325,26 @@ h3 { font-family: var(--font-display); font-size: 1.2rem; letter-spacing: -0.01e
 .edu p { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.92rem; }
 
 /* Contact */
-.contact { background: var(--contact-bg); color: var(--contact-fg); }
-.contact h2 { color: var(--contact-fg); margin-bottom: 0.8rem; }
-.eyebrow-light { color: #5cc6a6; }
-.contact-lead { margin: 0; color: color-mix(in srgb, var(--contact-fg) 70%, transparent); }
+.contact h2 { margin-bottom: 0.8rem; }
+.contact-lead { margin: 0; color: var(--muted); }
 .contact-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; }
 @media (max-width: 800px) { .contact-grid { grid-template-columns: 1fr; gap: 1.5rem; } }
-.contact-box { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: var(--radius); padding: 1.4rem; display: grid; gap: 1.1rem; }
+.contact-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem; display: grid; gap: 1.1rem; }
 .contact-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
 .contact-row > div { display: grid; gap: 0.1rem; min-width: 0; }
-.contact-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.07em; color: color-mix(in srgb, var(--contact-fg) 60%, transparent); }
+.contact-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.07em; color: color-mix(in srgb, var(--ink) 85%, transparent); }
 .contact-row code { font-family: var(--font-mono); font-size: 1rem; user-select: all; word-break: break-all; }
-.copy-btn { font: 600 0.86rem var(--font-body); background: #5cc6a6; color: #0c1a15; border: 0; border-radius: 8px; padding: 0.5rem 0.95rem; cursor: pointer; }
-.contact-links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.3rem; padding-top: 0.9rem; border-top: 1px solid rgba(255, 255, 255, 0.12); }
-.contact-links a { color: var(--contact-fg); font-weight: 600; display: inline-flex; align-items: center; gap: 0.45rem; }
+.copy-btn { font: 600 0.86rem var(--font-body); background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 8px; padding: 0.5rem 0.95rem; cursor: pointer; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.3rem; padding-top: 0.9rem; border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
+.contact-links a { color: var(--ink); font-weight: 600; display: inline-flex; align-items: center; gap: 0.45rem; }
 .contact-links svg, .call-btn svg, .mail-btn svg { width: 1.05rem; height: 1.05rem; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.contact-links svg { color: #5cc6a6; }
+.contact-links svg { color: var(--plein-icone); }
 /* Appeler et Écrire : uniquement sur les appareils tactiles (téléphones, tablettes) ; Copier : uniquement avec souris */
 .call-btn, .mail-btn { display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none; }
 @media (hover: hover) and (pointer: fine) { .call-btn, .mail-btn { display: none; } }
 @media (hover: none), (pointer: coarse), (pointer: none) { #copy-email { display: none; } }
 
+footer { border-top: 1px solid var(--line); }
 footer .wrap { padding-block: 1.8rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem; font-size: 0.88rem; color: var(--muted); }
 
 /* Parallaxe : décor de l'en-tête et aperçus des projets */
