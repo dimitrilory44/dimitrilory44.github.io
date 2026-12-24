@@ -4,16 +4,24 @@
   position: fixed; z-index: 21;
   right: calc(1.2rem + env(safe-area-inset-right, 0px)); bottom: calc(1.2rem + env(safe-area-inset-bottom, 0px));
   display: inline-flex; align-items: center; gap: 0.55rem; min-height: 3.1rem; padding: 0 1.2rem 0 1rem;
-  border: 0; border-radius: 999px; background: var(--accent); color: var(--accent-ink);
+  border: 0; border-radius: 999px; background: #f0b458; color: #142029; /* ambre : la couleur de l'agent IA dans la scène d'accueil */
   font: 600 0.95rem var(--font-body); box-shadow: var(--shadow); cursor: pointer; transition: transform 0.2s ease;
 }
-.as-badge { padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--accent-ink); color: var(--accent); font-size: 0.75rem; font-weight: 600; }
+.as-badge { padding: 0.1rem 0.5rem; border-radius: 999px; background: #142029; color: #f0b458; font-size: 0.75rem; font-weight: 600; }
 .as-launcher:hover { transform: translateY(-2px); }
 .as-panel svg, .as-launcher svg { width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Le bouton « retour en haut » passe au-dessus du lanceur, et s'efface quand le panneau est ouvert */
-.to-top { bottom: calc(5.1rem + env(safe-area-inset-bottom, 0px)); }
-.assistant-open .to-top { display: none; }
+/* Bulle d'invitation, à gauche du lanceur : affichée une seule fois, puis elle s'efface */
+.as-bulle {
+  position: fixed; z-index: 21; right: calc(1.9rem + var(--lanceur, 3.1rem) + env(safe-area-inset-right, 0px)); bottom: calc(1.2rem + env(safe-area-inset-bottom, 0px));
+  display: flex; align-items: center; min-height: 3.1rem; max-width: calc(100vw - 6.2rem); border-radius: 14px 14px 4px 14px;
+  background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line), var(--shadow); animation: as-in 0.3s ease;
+}
+.assistant-open .as-bulle { display: none; }
+.as-bulle button { min-height: 2.75rem; border: 0; background: none; color: inherit; font: 600 0.92rem/1.3 var(--font-body); text-align: left; cursor: pointer; }
+.as-bulle button:first-child { padding: 0 0 0 1rem; }
+.as-bulle button:last-child { flex: none; width: 2.75rem; display: grid; place-items: center; color: var(--muted); }
+.as-bulle svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 
 .as-panel {
   position: fixed; z-index: 30;
@@ -92,5 +100,5 @@
   .as-launcher.is-compact span, .as-launcher.is-compact .as-badge { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .as-panel { left: 0; right: 0; bottom: 0; width: auto; height: min(40rem, 86dvh); border-radius: 18px 18px 0 0; border-width: 1px 0 0; padding-bottom: env(safe-area-inset-bottom, 0px); }
 }
-@media (prefers-reduced-motion: reduce) { .as-panel, .as-typing i { animation: none; } }
-@media print { .as-launcher, .as-panel { display: none; } }
+@media (prefers-reduced-motion: reduce) { .as-panel, .as-bulle, .as-typing i { animation: none; } }
+@media print { .as-launcher, .as-bulle, .as-panel { display: none; } }

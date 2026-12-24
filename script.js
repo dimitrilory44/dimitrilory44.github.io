@@ -118,21 +118,6 @@ if (!reduceMotion && "IntersectionObserver" in window) {
   });
 }
 
-// Bouton retour en haut + progression de lecture
-const toTop = document.getElementById("to-top");
-function updateToTop() {
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  const progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
-  toTop.style.setProperty("--progress", progress.toFixed(3));
-  toTop.classList.toggle("visible", window.scrollY > 600);
-}
-window.addEventListener("scroll", updateToTop, { passive: true });
-updateToTop();
-toTop.addEventListener("click", () => {
-  window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
-  document.querySelector(".nav-brand")?.focus({ preventScroll: true });
-});
-
 // Bascule entre la version classique et le mode développeur (#dev dans l'URL pour partager ce mode)
 // Chaque bascule crée une entrée d'historique : le bouton retour du navigateur revient au mode précédent
 const classicView = document.getElementById("classic");
@@ -146,7 +131,9 @@ function setMode(mode, animate = true, push = true) {
     window.scrollTo(0, 0);
     if (push) try { history.pushState(null, "", dev ? "#dev" : location.pathname + location.search); } catch (e) {}
     if (dev && window.DevMode) window.DevMode.onEnter();
-    const focusTarget = dev ? devView.querySelector(".exit-dev") : classicView.querySelector(".mode-switch");
+    // Sur écran étroit, le bouton du mode dev est masqué en haut de page : le focus revient alors sur le logo
+    const devBtn = classicView.querySelector(".mode-switch");
+    const focusTarget = dev ? devView.querySelector(".exit-dev") : getComputedStyle(devBtn).visibility === "visible" ? devBtn : brand;
     focusTarget?.focus({ preventScroll: true });
   };
   if (!animate || reduceMotion) { apply(); return; }

@@ -1,0 +1,89 @@
+/* Barre du haut : fondue dans la page, puis voile flou qui se dissipe vers le bas une fois la page défilée (barre.js) */
+:root { --barre: 3.75rem; }
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; height: var(--barre); margin-bottom: calc(-1 * var(--barre)); }
+.nav::before {
+  content: ""; position: absolute; inset: calc(-1 * env(safe-area-inset-top, 0px)) 0 -1.1rem; z-index: -1; pointer-events: none;
+  background: color-mix(in srgb, var(--bg) 86%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent);
+  opacity: 0; transition: opacity 0.25s ease;
+}
+.nav.defile::before { opacity: 1; }
+/* L'en-tête commence tout en haut, sous la barre */
+#classic > .hero { padding-top: calc(var(--barre) + 3.25rem); }
+@media (max-width: 860px) { #classic > .hero { padding-top: calc(var(--barre) + 2.5rem); } }
+@media (max-width: 460px) { #classic > .hero { padding-top: calc(var(--barre) + 1.6rem); } }
+
+.nav .wrap { display: flex; align-items: center; gap: 0.5rem; height: 100%; }
+.nav-brand { flex: none; display: flex; align-items: center; gap: 0.6rem; margin-right: auto; font-weight: 600; color: var(--ink); text-decoration: none; }
+.mono {
+  display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 8px;
+  background: var(--accent); color: var(--accent-ink);
+  font-family: var(--font-display); font-size: 0.85rem; font-weight: 700;
+}
+/* Le logo ramène en haut de page ; son contour ambre montre la progression de lecture (barre.js) */
+.nav .mono { position: relative; }
+.mono::before {
+  content: ""; position: absolute; inset: -5px; z-index: -1; border-radius: 13px; padding: 2.5px; opacity: 0; transition: opacity 0.25s ease;
+  background: conic-gradient(var(--warm) calc(var(--progress, 0) * 1turn), var(--line) 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.nav.defile .mono::before { opacity: 1; }
+.nav-brand::after { right: auto; left: 0; }
+.nav:not(.defile) .nav-brand::after { content: none; }
+/* Le nom n'apparaît à côté du logo qu'une fois le grand nom de l'en-tête sorti de l'écran (script.js) */
+.nav-name { display: grid; grid-template-columns: 1fr; white-space: nowrap; }
+.nav-name > span { min-width: 0; overflow: hidden; }
+.nav-brand, .nav-name { transition: gap 0.3s ease, grid-template-columns 0.3s ease, opacity 0.3s ease; }
+.nav-brand.logo-seul { gap: 0; }
+.logo-seul .nav-name { grid-template-columns: 0fr; opacity: 0; }
+
+.nav-menu { display: flex; align-items: center; gap: 1rem; margin-right: 0.4rem; }
+.nav-links { display: flex; gap: 1.4rem; list-style: none; margin: 0; padding: 0; font-size: 0.93rem; }
+.nav-links a { color: var(--muted); text-decoration: none; }
+.nav-links a:hover, .nav-links a.active { color: var(--ink); }
+.menu-contact { display: none; }
+
+/* Icônes : thème, contact, menu */
+.nav-icone {
+  flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0;
+  border: 0; border-radius: 10px; background: none; color: var(--ink); cursor: pointer; transition: background 0.15s ease;
+}
+.nav-icone[hidden], .burger { display: none; }
+.nav-icone:hover { background: var(--accent-soft); }
+.nav-icone svg { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* Le contact garde le contour vert : c'est l'action que l'on veut voir */
+.nav-contact { width: 2.6rem; height: 2.6rem; border: 1.5px solid var(--accent); color: var(--accent); }
+/* Nom de l'icône, au survol et au clavier */
+.nav [data-info] { position: relative; }
+[data-info]::after {
+  content: attr(data-info); position: absolute; top: calc(100% + 0.35rem); right: 0; padding: 0.35rem 0.65rem; border-radius: 8px;
+  background: var(--ink); color: var(--bg); font: 500 0.8rem/1.3 var(--font-body); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.15s ease;
+}
+[data-info]:focus-visible::after { opacity: 1; }
+@media (hover: hover) { [data-info]:hover::after { opacity: 1; } }
+/* L'icône montre le thème que l'on obtient en cliquant */
+.theme .soleil, .theme.sombre .lune { display: none; }
+.theme.sombre .soleil { display: block; }
+.burger path { transition: transform 0.2s ease, opacity 0.2s ease; transform-origin: 12px 12px; }
+.burger[aria-expanded="true"] path:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+.burger[aria-expanded="true"] path:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] path:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+
+/* Menu burger */
+@media (max-width: 720px) {
+  .burger:not([hidden]) { display: grid; margin-right: -0.6rem; }
+  .nav .wrap { position: relative; }
+  .nav-menu {
+    position: absolute; top: calc(100% + 0.2rem); right: max(16px, env(safe-area-inset-right, 0px)); margin: 0;
+    width: min(20rem, calc(100% - 32px)); max-height: calc(100dvh - var(--barre) - 1.5rem); overflow-y: auto;
+    flex-direction: column; align-items: stretch; gap: 0.5rem; padding: 0.6rem;
+    background: var(--surface); border-radius: 16px; box-shadow: 0 0 0 1px var(--line), 0 24px 48px -16px rgba(10, 20, 26, 0.45);
+    opacity: 0; visibility: hidden; transform: translateY(-8px);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+  }
+  .nav-menu.ouvert { opacity: 1; visibility: visible; transform: none; transition: opacity 0.18s ease, transform 0.18s ease; }
+  .nav-links { flex-direction: column; gap: 0; font-size: 1.05rem; }
+  .menu-contact { display: block; }
+  .nav-links a { display: flex; align-items: center; min-height: 2.9rem; padding: 0 0.8rem; border-radius: 10px; color: var(--ink); font-weight: 500; }
+  .nav-links a:hover, .nav-links a.active { background: var(--accent-soft); color: var(--accent); }
+}
