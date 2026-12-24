@@ -1,6 +1,32 @@
 /* Mode développeur : styles de la version geek, limités au conteneur #dev */
 #dev {
-  --bg: #0b0f14;
+  /* Thème clair, façon IDE et Swagger clairs ; le thème sombre est juste en dessous */
+  --bg: var(--dev-bg);
+  --panel: #ffffff;
+  --panel-2: #e3e9e2;
+  --line: #c3cdc2;
+  --fg: #142029;
+  --muted: #4f5a63;
+  --dim: #5f6a73;
+  --get: #1d62a8;
+  --post: #17704a;
+  --amber: #8a5100;
+  --red: #b3372b;
+  --violet: #6a40b8;
+  --j-key: #1d5a96;
+  --j-str: #17704a;
+  --j-num: #6a40b8;
+  --j-bool: #b3372b;
+  --json: #f7f9f6;
+  --feu-rouge: #ff5f57;
+  --feu-orange: #febc2e;
+  --feu-vert: #28c840;
+  --halo: none;
+  --ombre: rgba(20, 32, 41, 0.45);
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Menlo, monospace;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+}
+:root[data-theme="dark"] #dev {
   --panel: #121820;
   --panel-2: #18202a;
   --line: #243040;
@@ -16,9 +42,39 @@
   --j-str: #f2c374;
   --j-num: #c49bff;
   --j-bool: #ff8f8f;
-  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Menlo, monospace;
-  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --json: #080b0f;
+  --feu-rouge: #ff6b6b;
+  --feu-orange: #ffb547;
+  --feu-vert: #49cc90;
+  --halo: 0 0 18px rgba(73, 204, 144, 0.35);
+  --ombre: rgba(0, 0, 0, 0.8);
   color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #dev {
+    --panel: #121820;
+    --panel-2: #18202a;
+    --line: #243040;
+    --fg: #d7dee6;
+    --muted: #7d8a99;
+    --dim: #4e5b6b;
+    --get: #61affe;
+    --post: #49cc90;
+    --amber: #ffb547;
+    --red: #ff6b6b;
+    --violet: #c49bff;
+    --j-key: #7fc3ff;
+    --j-str: #f2c374;
+    --j-num: #c49bff;
+    --j-bool: #ff8f8f;
+    --json: #080b0f;
+    --feu-rouge: #ff6b6b;
+    --feu-orange: #ffb547;
+    --feu-vert: #49cc90;
+    --halo: 0 0 18px rgba(73, 204, 144, 0.35);
+    --ombre: rgba(0, 0, 0, 0.8);
+    color-scheme: dark;
+  }
 }
 #dev, #dev * { box-sizing: border-box; }
 #dev { background: var(--bg); }
@@ -44,25 +100,25 @@
   position: relative; z-index: 1;
   max-width: 64rem; margin: 0 auto;
   background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
-  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8); overflow: hidden;
+  box-shadow: 0 30px 80px -30px var(--ombre); overflow: hidden;
 }
 #dev .titlebar { display: flex; align-items: center; gap: 1rem; padding: 0.7rem 1rem; background: var(--panel-2); border-bottom: 1px solid var(--line); }
 #dev .lights { display: flex; gap: 7px; }
-#dev .lights i { width: 12px; height: 12px; border-radius: 50%; background: var(--red); }
-#dev .lights i:nth-child(2) { background: var(--amber); }
-#dev .lights i:nth-child(3) { background: var(--post); }
+#dev .lights i { width: 12px; height: 12px; border-radius: 50%; background: var(--feu-rouge); }
+#dev .lights i:nth-child(2) { background: var(--feu-orange); }
+#dev .lights i:nth-child(3) { background: var(--feu-vert); }
 #dev .titlebar-name { margin: 0; font-size: 0.82rem; color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 #dev .titlebar-name span { color: var(--muted); }
 #dev .run { margin-left: auto; display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--post); white-space: nowrap; }
 #dev .run-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--post); box-shadow: 0 0 0 0 var(--post); animation: pulse 2s infinite; }
-@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(73, 204, 144, 0.6); } 70% { box-shadow: 0 0 0 8px rgba(73, 204, 144, 0); } 100% { box-shadow: 0 0 0 0 rgba(73, 204, 144, 0); } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--post) 60%, transparent); } 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
 @media (max-width: 520px) {
 #dev .titlebar-name span { display: none; } 
 }
 #dev .boot { position: relative; padding: 1.6rem 1.4rem 1.4rem; border-bottom: 1px solid var(--line); background: var(--bg); }
 #dev .banner {
   margin: 0; color: var(--post); font-size: clamp(0.62rem, 2.4vw, 1rem); line-height: 1.15;
-  text-shadow: 0 0 18px rgba(73, 204, 144, 0.35); overflow-x: auto;
+  text-shadow: var(--halo); overflow-x: auto;
 }
 #dev .banner-sub { margin: 0.5rem 0 1.2rem; color: var(--muted); }
 #dev .hl { color: var(--amber); }
@@ -129,7 +185,7 @@
 #dev .curl { margin: 0; font-size: 0.78rem; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 0.6rem 0.8rem; overflow-x: auto; white-space: pre; }
 #dev .curl b { color: var(--amber); font-weight: 500; }
 #dev .json {
-  margin: 0; font-size: 0.82rem; line-height: 1.55; background: #080b0f; border: 1px solid var(--line);
+  margin: 0; font-size: 0.82rem; line-height: 1.55; background: var(--json); border: 1px solid var(--line);
   border-radius: 6px; padding: 0.9rem 1rem; overflow-x: auto; max-height: 26rem; overflow-y: auto; white-space: pre;
 }
 #dev .json.loading { opacity: 0.35; }
@@ -180,8 +236,13 @@
   background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 6px;
   padding: 0.25rem 0.65rem; font-size: 0.75rem; cursor: pointer; white-space: nowrap;
 }
+/* Changer de thème sans quitter le mode développeur (barre.js) */
+#dev .theme { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; margin-block: -0.3rem; padding: 0; background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+#dev .theme[hidden] { display: none; }
+#dev .theme svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#dev .theme:hover { color: var(--amber); border-color: var(--amber); }
 #dev .exit-dev:hover { color: var(--amber); border-color: var(--amber); }
-@media (max-width: 520px) { #dev .run { display: none; } #dev .exit-dev { margin-left: auto; } }
+@media (max-width: 520px) { #dev .run { display: none; } #dev .theme { margin-left: auto; } #dev .titlebar { gap: 0.5rem; padding-inline: 0.8rem; } }
 
 /* Retour en haut, version terminal : commande + barre de progression façon CLI */
 #dev .dev-top {
@@ -193,7 +254,7 @@
   background: var(--panel-2); color: var(--fg);
   border: 1px solid var(--line); border-radius: 8px; cursor: pointer;
   font-family: var(--font-mono); font-size: 0.8rem; font-variant-numeric: tabular-nums;
-  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 12px 30px -12px var(--ombre);
   opacity: 0; visibility: hidden; transform: translateY(12px);
   transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.15s ease, visibility 0s linear 0.25s;
 }

@@ -2,7 +2,7 @@
 // Sans choix du visiteur, le thème suit le réglage de l'appareil ; le choix est relu au chargement, dans l'en-tête de index.html.
 {
   const root = document.documentElement, nav = document.querySelector(".nav");
-  const theme = nav.querySelector(".theme"), burger = nav.querySelector(".burger"), menu = document.getElementById("menu");
+  const themes = document.querySelectorAll(".theme"), burger = nav.querySelector(".burger"), menu = document.getElementById("menu");
   const system = matchMedia("(prefers-color-scheme: dark)");
 
   function veil() {
@@ -15,19 +15,21 @@
 
   const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : system.matches);
   function showTheme() {
-    theme.classList.toggle("sombre", isDark());
-    theme.setAttribute("aria-label", isDark() ? "Passer en thème clair" : "Passer en thème sombre");
+    themes.forEach((theme) => {
+      theme.classList.toggle("sombre", isDark());
+      theme.setAttribute("aria-label", isDark() ? "Passer en thème clair" : "Passer en thème sombre");
+    });
     // La barre du navigateur mobile prend la couleur du fond, pour prolonger la page
-    const color = root.dataset.mode === "dev" ? "#0b0f14" : getComputedStyle(root).getPropertyValue("--bg").trim();
+    const color = getComputedStyle(root).getPropertyValue(root.dataset.mode === "dev" ? "--dev-bg" : "--bg").trim();
     document.querySelector('meta[name="theme-color"]').content = color;
   }
-  theme.addEventListener("click", () => {
+  themes.forEach((theme) => theme.addEventListener("click", () => {
     root.classList.add("change-theme");
     root.dataset.theme = isDark() ? "light" : "dark";
     getComputedStyle(root).color; // applique les nouvelles couleurs avant de rétablir les transitions
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("change-theme")));
     try { localStorage.setItem("theme", root.dataset.theme); } catch {}
-  });
+  }));
   system.addEventListener("change", showTheme);
   new MutationObserver(showTheme).observe(root, { attributes: true, attributeFilter: ["data-theme", "data-mode"] });
   showTheme();
@@ -63,5 +65,6 @@
     })();
   });
 
-  theme.hidden = burger.hidden = false;
+  themes.forEach((theme) => { theme.hidden = false; });
+  burger.hidden = false;
 }
