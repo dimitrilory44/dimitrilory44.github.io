@@ -12,17 +12,19 @@ const PROFILE = {
   openToWork: true,
   availability: { from: "été 2027", contract: "CDI", workMode: "hybride", area: "Nantes et alentours" },
   target: "éditeurs de logiciel",
+  aiPractice: "GitHub Copilot en mission, Claude Code sur mes projets, sorties relues et validées",
   nextStep: "intégrer l'IA dans les applications métier",
 };
 
 const SKILLS = {
   backend: ["Java 8 → 21", "Groovy", "Spring Boot", "Spring Security", "Micronaut", "Grails", "JPA / Hibernate", "REST", "JWT", "OpenAPI"],
   frontend: ["AngularJS", "Angular 8 → 21", "Vue.js 2 / 3", "TypeScript", "Angular Material"],
-  data: ["PostgreSQL", "MySQL"],
-  tooling: ["Docker", "Maven", "Gradle", "GitLab CI", "ArgoCD", "Git"],
+  data: ["PostgreSQL", "MySQL", "Kafka (première mise en œuvre)", "AWS (extractions datalake)"],
+  tooling: ["Docker", "Kubernetes", "ArgoCD", "GitLab CI", "Maven", "Gradle", "Git"],
   testing: ["JUnit", "Mockito", "Jest", "Vitest", "TDD"],
   methods: ["Scrum", "Kanban", "CI / CD"],
-  ai: ["GitHub Copilot (agent)", "Claude Code (agent)"],
+  ai: ["GitHub Copilot (agent)", "Claude Code (agent)", "Tests et documentation assistés", "Revue de code assistée"],
+  learning: ["Python", "Machine learning", "Deep learning", "Intégration de l'IA"],
 };
 
 const EXPERIENCES = [
@@ -50,6 +52,8 @@ const EXPERIENCES = [
 ];
 
 const PROJECTS = [
+  { name: "task-manager", status: "ON_GITHUB", stack: ["Java 21", "Spring Boot 3.4", "Spring Security", "MySQL", "OpenAPI"],
+    description: "API REST de gestion de projets et de tâches : JWT et rôles admin / utilisateur, architecture modulaire par domaine, tests JUnit et Mockito. Code : github.com/dimitrilory44/taskManager" },
   { name: "streaming-explorer", status: "IN_PROGRESS", stack: ["Angular 21", "Signals", "Angular Material", "TMDB API", "Vitest", "Claude Code"],
     description: "Films et séries filtrés selon vos plateformes de streaming : SPA Angular 21 « frontend only » branchée sur l'API TMDB. Architecture et choix techniques de ma main, Claude Code en appui (implémentation, tests, documentation). Bientôt : backend Spring Boot et recherche en langage naturel par IA." },
   { name: "portfolio-assistant", status: "IN_PROGRESS", stack: ["JavaScript", "Claude Code"],
@@ -87,7 +91,7 @@ const GROUPS = [
     { method: "get", path: "/api/v1/education", summary: "Formation", body: EDUCATION },
   ]},
   { tag: "lab-controller", desc: "Projets personnels", ops: [
-    { method: "get", path: "/api/v1/projects", summary: "Projets en cours", body: PROJECTS },
+    { method: "get", path: "/api/v1/projects", summary: "Projets personnels", body: PROJECTS },
   ]},
   { tag: "hiring-controller", desc: "Pour me recruter", ops: [
     { method: "post", path: "/api/v1/hire", summary: "Proposer un poste", status: 201,
@@ -210,7 +214,7 @@ const COMMANDS = {
     ["  whoami        qui suis-je", "out"],
     ["  skills        mes compétences", "out"],
     ["  experience    mon parcours", "out"],
-    ["  projects      mes projets en cours", "out"],
+    ["  projects      mes projets", "out"],
     ["  education     ma formation", "out"],
     ["  contact       me joindre", "out"],
     ["  cv            mon CV et mon dossier de compétences (PDF)", "out"],
@@ -221,6 +225,7 @@ const COMMANDS = {
   whoami: () => [
     [`${PROFILE.name} — ${PROFILE.title}`, "ok"],
     [`${PROFILE.experienceYears} ans d'expérience · ${PROFILE.stack.join(" · ")} · ${PROFILE.location}`, "out"],
+    [`IA : ${PROFILE.aiPractice}.`, "out"],
     [`Cible : ${PROFILE.target}. Prochaine étape : ${PROFILE.nextStep}.`, "out"],
     [`Disponibilité : ${PROFILE.availability.from} · ${PROFILE.availability.contract} · ${PROFILE.availability.workMode} · ${PROFILE.availability.area}`, "ok"],
   ],

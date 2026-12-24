@@ -149,15 +149,16 @@ h2 { font-family: var(--font-display); font-size: clamp(1.8rem, 3.8vw, 2.5rem); 
 h3 { font-family: var(--font-display); font-size: 1.2rem; letter-spacing: -0.01em; margin: 0; line-height: 1.3; }
 
 /* Atouts */
-.cards-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
-@media (max-width: 860px) { .cards-3 { grid-template-columns: 1fr; } }
+.cards-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+@media (max-width: 960px) { .cards-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .cards-4 { grid-template-columns: 1fr; } }
 .feature { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem; display: grid; gap: 0.7rem; align-content: start; }
 .feature p { margin: 0; color: var(--muted); }
 .icon { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border-radius: 10px; background: var(--accent-soft); color: var(--accent); margin-bottom: 0.3rem; }
 .icon svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Compétences */
-.skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+.skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 @media (max-width: 960px) { .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .skills { grid-template-columns: 1fr; } }
 .skill-group { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem; display: grid; gap: 0.9rem; align-content: start; }
@@ -178,6 +179,7 @@ h3 { font-family: var(--font-display); font-size: 1.2rem; letter-spacing: -0.01e
 .lg-postgresql { color: #4169e1; }
 .lg-mysql { color: #4479a1; }
 .lg-docker { color: #2496ed; }
+.lg-kubernetes { color: #326ce5; }
 .lg-maven { color: #c71a36; }
 .lg-gitlab { color: #fc6d26; }
 .lg-argo { color: #ef7b4d; }
@@ -189,16 +191,19 @@ h3 { font-family: var(--font-display); font-size: 1.2rem; letter-spacing: -0.01e
   :root:not([data-theme="light"]) .lg-hibernate { color: #a3b0b6; }
   :root:not([data-theme="light"]) .lg-postgresql { color: #6f8ff0; }
   :root:not([data-theme="light"]) .lg-mysql { color: #6f9fd0; }
+  :root:not([data-theme="light"]) .lg-kubernetes { color: #6f97ee; }
   :root:not([data-theme="light"]) .lg-maven { color: #e9506b; }
 }
 :root[data-theme="dark"] .lg-hibernate { color: #a3b0b6; }
 :root[data-theme="dark"] .lg-postgresql { color: #6f8ff0; }
 :root[data-theme="dark"] .lg-mysql { color: #6f9fd0; }
+:root[data-theme="dark"] .lg-kubernetes { color: #6f97ee; }
 :root[data-theme="dark"] .lg-maven { color: #e9506b; }
 .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; list-style: none; margin: 0; padding: 0; }
 .tags li { font-size: 0.87rem; font-weight: 500; padding: 0.3rem 0.65rem; border-radius: 7px; background: var(--bg-tint); color: var(--ink); }
 .skill-group .tags li { background: var(--bg); }
-.tags-outline li { background: transparent; border: 1.5px dashed var(--warm); color: var(--warm); }
+.skill-note { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.skill-group .tags-outline li { background: transparent; border: 1.5px dashed var(--warm); color: var(--warm); }
 .tags-small li { font-size: 0.8rem; padding: 0.2rem 0.55rem; }
 
 /* Frise du parcours */
@@ -291,6 +296,11 @@ h3 { font-family: var(--font-display); font-size: 1.2rem; letter-spacing: -0.01e
 .mock-posters span { aspect-ratio: 2 / 3; border-radius: 4px; background: linear-gradient(160deg, #2f4a5c, #1f2d38); }
 .mock-posters span:nth-child(3n+1) { background: linear-gradient(160deg, #5cc6a6, #1d6b58); }
 .mock-posters span:nth-child(4n+2) { background: linear-gradient(160deg, #e6a84a, #9a5b00); }
+
+/* Task Manager : les couches de l'API, du plus exposé au plus profond */
+.mock-layers { aspect-ratio: auto; display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; padding: 1.4rem; background: var(--accent-soft); }
+.mock-layers span { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: 0.8rem; align-items: baseline; padding: 0.6rem 0.85rem; border-radius: 8px; background: var(--surface); font-size: 0.85rem; line-height: 1.4; }
+.mock-layers b { font-weight: 600; color: var(--accent); }
 
 /* Formation */
 .edu { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
