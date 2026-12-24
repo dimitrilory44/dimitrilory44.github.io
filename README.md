@@ -12,7 +12,7 @@ Un seul site, deux lectures : une version claire pour les recruteurs, et un **mo
 
 ## Deux modes, un seul site
 
-- **Version classique** : profil en bref, chiffres clés, compétences, frise du parcours, projets, formation et contact, avec le CV et le dossier de compétences à télécharger. Pensée pour être comprise en une minute.
+- **Version classique** : scène animée de travail avec un agent IA, poste recherché, chiffres clés, compétences, frise du parcours, projets, formation et contact, avec le CV et le dossier de compétences à télécharger. Pensée pour être comprise en une minute.
 - **Mode développeur** : le portfolio démarre comme une application Spring Boot (bannière ASCII et logs de démarrage qui retracent le parcours), puis le profil se consulte comme une **API documentée façon Swagger** (`GET /api/v1/profile`, `/skills`, `/experiences`, `/projects`, `/education`, `GET /actuator/health` et `POST /api/v1/hire`). Un **terminal interactif** permet aussi de taper des commandes (`help`, `whoami`, `skills`, `experience`, `projects`, `education`, `contact`, `cv`, `clear`… et une commande cachée).
 
 La bascule se fait par un interrupteur dans la navigation. L'ancre `#dev` permet de partager directement le mode développeur.
@@ -21,13 +21,14 @@ La bascule se fait par un interrupteur dans la navigation. L'ancre `#dev` permet
 
 **HTML, CSS et JavaScript, sans framework ni étape de build.**
 
-C'est un choix volontaire : le site est statique, sans état à gérer ni données à synchroniser, donc un framework comme Angular n'apporterait que du poids et une chaîne de build. Le code tient en sept fichiers, et le dépôt se déploie tel quel sur GitHub Pages.
+C'est un choix volontaire : le site est statique, sans état à gérer ni données à synchroniser, donc un framework comme Angular n'apporterait que du poids et une chaîne de build. Le code tient en neuf fichiers, et le dépôt se déploie tel quel sur GitHub Pages.
 
 La seule ressource externe est Google Fonts, avec des polices de repli système.
 
 ## Fonctionnalités
 
 - **Bascule de mode** avec transition animée et lien partageable (`#dev`)
+- **Scène IA dans l'en-tête** : un échange de démonstration avec un agent (demande, tests proposés, cas oublié repéré, validation), avec pause et relecture ; rien n'est envoyé à un modèle
 - **Squelette de chargement** affiché pendant le chargement de la page
 - **Apparition progressive des blocs** au défilement (`IntersectionObserver`), sans jamais masquer ce qui est déjà visible à l'ouverture
 - **Effet parallax** dans l'en-tête (`requestAnimationFrame`)
@@ -53,6 +54,7 @@ La seule ressource externe est Google Fonts, avec des polices de repli système.
 ```
 index.html   Structure des deux modes
 style.css    Version classique et interrupteur de mode
+scene.css, scene.js   Scène IA animée de l'en-tête
 script.js    Animations, bascule de mode, retour en haut
 dev.css      Styles du mode développeur, isolés sous #dev
 assistant.js, assistant.css   Assistant (démo), sans appel à un modèle

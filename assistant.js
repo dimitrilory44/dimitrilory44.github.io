@@ -8,7 +8,7 @@ const norm = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,
 const job = (company) => () => [...document.querySelectorAll(".job")].find((j) => j.querySelector(".company").textContent.startsWith(company));
 const one = (selector) => () => document.querySelector(selector);
 const SOURCES = {
-  profil: { label: "Profil en bref", find: one(".profile-card") },
+  profil: { label: "Poste recherché", find: one(".seek") },
   competences: { label: "Compétences", find: one("#competences .skills") },
   kereis: { label: "Kereis", find: job("Kereis") },
   taskmanager: { label: "Task Manager", find: one("#projet-taskmanager") },

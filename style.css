@@ -96,9 +96,10 @@ body::before {
 .btn-outline:hover { background: var(--accent-soft); border-color: var(--accent); }
 
 /* En-tête */
-.hero { padding-block: 4.5rem 3rem; }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
-@media (max-width: 860px) { .hero { padding-block: 2.5rem 2rem; } .hero-grid { grid-template-columns: 1fr; gap: 2rem; } }
+.hero { padding-block: 3.25rem 3rem; }
+.hero-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.75rem; align-items: center; }
+@media (max-width: 860px) { .hero { padding-block: 2.5rem 2rem; } .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+@media (max-width: 460px) { .hero { padding-top: 1.6rem; } }
 .pill {
   display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; font-weight: 600;
   padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
@@ -106,24 +107,22 @@ body::before {
 .dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
 .hero h1 {
   font-family: var(--font-display); font-weight: 700; letter-spacing: -0.035em;
-  font-size: clamp(2.8rem, 7.5vw, 5rem); line-height: 1; margin: 1.1rem 0 0.4rem;
+  font-size: clamp(2.8rem, 6.6vw, 4.6rem); line-height: 1; margin: 1.1rem 0 0.4rem;
 }
-.role { text-wrap: balance; font-family: var(--font-display); font-size: clamp(1.3rem, 2.6vw, 1.75rem); font-weight: 600; color: var(--accent); margin: 0 0 1.1rem; }
+.role { text-wrap: balance; font-family: var(--font-display); font-size: clamp(1.3rem, 2.6vw, 1.75rem); font-weight: 600; line-height: 1.25; color: var(--accent); margin: 0 0 1.1rem; }
 .lead { font-size: 1.15rem; color: var(--muted); max-width: 36rem; margin: 0; }
 .lead strong { color: var(--ink); font-weight: 600; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.8rem; }
-
-.profile-card {
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 1.5rem; box-shadow: var(--shadow); min-width: 0;
+.seek { margin: 1.3rem 0 0; max-width: 34rem; font-size: 0.95rem; color: var(--muted); }
+.seek strong { color: var(--ink); font-weight: 600; }
+/* Une colonne : la scène IA remonte juste après le nom et le métier */
+@media (max-width: 860px) {
+  .hero-text { display: contents; }
+  .hero-text > * { order: 2; }
+  .hero-text > .pill, .hero-text > h1, .hero-text > .role { order: 0; }
+  .hero-text > .pill { justify-self: start; }
+  .ai-scene { order: 1; margin: 0.3rem 0 1.6rem; }
 }
-.card-label { margin: 0 0 1rem; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-.profile-card dl { margin: 0; display: grid; gap: 0; }
-.profile-card dl > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; padding-block: 0.65rem; border-top: 1px solid var(--line); }
-.profile-card dl > div:first-child { border-top: 0; padding-top: 0; }
-.profile-card dt { color: var(--muted); font-size: 0.9rem; }
-.profile-card dd { margin: 0; font-weight: 600; font-size: 0.95rem; }
-@media (max-width: 420px) { .profile-card dl > div { grid-template-columns: 1fr; gap: 0.1rem; } }
 
 .stats {
   list-style: none; margin: 3rem 0 0; padding: 0;
@@ -376,7 +375,7 @@ html.is-loading body { overflow: hidden; }
 .sk-logo { width: 2rem; height: 2rem; }
 .sk-line { height: 0.9rem; width: 100%; }
 .sk-btn-s { width: 5rem; height: 2.1rem; margin-left: auto; border-radius: 10px; }
-.sk-hero { padding-block: 4.5rem 0; }
+.sk-hero { padding-block: 3.25rem 0; }
 .sk-col { display: grid; gap: 0.9rem; justify-items: start; }
 .sk-col .sk-line { max-width: 34rem; }
 .sk-pill { width: 11rem; height: 1.8rem; border-radius: 999px; }
@@ -384,10 +383,10 @@ html.is-loading body { overflow: hidden; }
 .sk-sub { width: min(18rem, 70%); height: 1.6rem; margin-bottom: 0.4rem; }
 .sk-row { display: flex; gap: 0.75rem; margin-top: 0.8rem; }
 .sk-btn { width: 9rem; height: 2.9rem; border-radius: 10px; }
-.sk-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; display: grid; gap: 1.1rem; background: var(--surface); }
+.sk-card { min-height: 32rem; border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; display: grid; align-content: start; gap: 1.1rem; background: var(--surface); }
 .sk-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 3rem; }
 .sk-stats .sk { height: 5.2rem; border-radius: var(--radius); }
-@media (max-width: 860px) { .sk-hero { padding-block: 2.5rem 0; } }
+@media (max-width: 860px) { .sk-hero { padding-block: 2.5rem 0; } .sk-col .sk-line, .sk-col .sk-row { display: none; } .sk-card { margin-top: 1.2rem; } }
 @media (max-width: 760px) { .sk-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 2rem; } }
 
 /* Apparition des blocs au défilement (seulement ceux hors écran au chargement) */
