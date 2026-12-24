@@ -131,7 +131,9 @@ function setMode(mode, animate = true, push = true) {
     window.scrollTo(0, 0);
     if (push) try { history.pushState(null, "", dev ? "#dev" : location.pathname + location.search); } catch (e) {}
     if (dev && window.DevMode) window.DevMode.onEnter();
-    const focusTarget = dev ? devView.querySelector(".exit-dev") : classicView.querySelector(".mode-switch");
+    // Avec le menu burger, le bouton du mode dev est masqué en haut de page : le focus revient alors sur le burger
+    const burger = classicView.querySelector(".burger");
+    const focusTarget = dev ? devView.querySelector(".exit-dev") : burger.offsetParent ? burger : classicView.querySelector(".mode-switch");
     focusTarget?.focus({ preventScroll: true });
   };
   if (!animate || reduceMotion) { apply(); return; }

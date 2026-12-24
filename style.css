@@ -406,16 +406,8 @@ html.is-loading body { overflow: hidden; }
 .mode-switch:focus-visible { border-radius: 50%; }
 .mode-switch[data-info]::after { top: 50%; right: calc(100% + 0.6rem); translate: 0 -50%; }
 .assistant-open .mode-switch { display: none; }
-/* Écran étroit : en haut de page, il se place dans l'espace libre de l'en-tête, puis rejoint l'assistant au défilement */
-@media (max-width: 1240px) {
-  .mode-switch { animation: arrive-bas 0.3s ease; }
-  .nav:not(.defile) ~ .mode-switch { bottom: auto; right: max(16px, env(safe-area-inset-right, 0px)); top: calc(var(--barre) + 0.2rem); animation: arrive-haut 0.3s ease; }
-}
-@media (max-width: 860px) { .nav:not(.defile) ~ .mode-switch { top: calc(var(--barre) + 5.4rem); } }
-@media (max-width: 460px) { .nav:not(.defile) ~ .mode-switch { top: calc(var(--barre) + 4.5rem); } }
-@keyframes arrive-bas { from { opacity: 0; transform: translateY(14px); } }
-@keyframes arrive-haut { from { opacity: 0; transform: translateY(-14px); } }
-@media (prefers-reduced-motion: reduce) { .mode-switch, .nav:not(.defile) ~ .mode-switch { animation: none; } }
+/* Avec le menu burger, qui le propose déjà, il n'apparaît qu'au défilement : rien ne couvre l'en-tête */
+@media (max-width: 720px) { .nav:not(.defile) ~ .mode-switch { opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0s linear 0.25s; } }
 @media (max-width: 560px) { .mode-switch { right: calc(1.35rem + env(safe-area-inset-right, 0px)); } }
 
 html[data-mode="dev"] body { background: #0b0f14; }

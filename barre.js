@@ -44,7 +44,7 @@
     toggle(!isOpen());
     if (isOpen() && e.detail === 0) menu.querySelector("a").focus(); // ouvert au clavier
   });
-  menu.addEventListener("click", (e) => { if (e.target.closest("a")) toggle(false); });
+  menu.addEventListener("click", (e) => { if (e.target.closest("a, button")) toggle(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen()) { toggle(false); burger.focus(); } });
   nav.addEventListener("click", (e) => { if (isOpen() && e.target.closest(".nav-brand, .nav-contact")) toggle(false); });
   matchMedia("(max-width: 720px)").addEventListener("change", (e) => { if (!e.matches && isOpen()) toggle(false); });
