@@ -38,7 +38,38 @@
   // Écrit une ligne de gauche à droite
   const write = (el, x) => { el.style.clipPath = x >= 1 ? "none" : `inset(0 ${100 - Math.max(0, x) * 100}% 0 0)`; };
 
+  // Une colonne : la zone de conversation prend la hauteur de la première demande, ou des trois derniers messages.
+  // La hauteur ne change pas pendant l'animation : ce sont les messages qui défilent.
+  const talk = $(".ai-talk"), foot = $(".ai-foot"), narrow = matchMedia("(max-width: 860px)");
+  let view = 0, stops = [];
+  function measure() {
+    const compact = narrow.matches && !reduce.matches;
+    root.classList.toggle("compact", compact);
+    talk.style.height = talk.style.paddingBottom = foot.style.marginTop = foot.style.minHeight = prompt.style.minHeight = ""; view = 0; stops = [];
+    if (!compact) { talk.scrollTop = 0; return; }
+    const top = talk.offsetTop, pad = parseFloat(getComputedStyle(talk).paddingTop);
+    // Pied à la hauteur du message le plus long, une fois tapé en entier
+    typed.textContent = B.text; hint.style.display = "none";
+    const h = foot.offsetHeight;
+    foot.style.minHeight = `${h}px`;
+    const bottom = (el) => el.offsetTop + el.offsetHeight - top;
+    view = Math.ceil(Math.max(bottom(answers[2]) - (answers[1].offsetTop - top) + pad, pad + prompt.offsetHeight - h));
+    stops = [[ANSWER[0], answers[0]], [ANSWER[1], answers[1]], [B.sent, asks[1]], [ANSWER[2], answers[2]]]
+      .map(([at, el]) => [at, Math.max(0, bottom(el) - view)]);
+    // Le pied (saisie, validation) se pose sur le bas de la zone, que la première demande occupe en entier
+    talk.style.height = `${view + h}px`;
+    talk.style.paddingBottom = `${h}px`;
+    foot.style.marginTop = `${-h}px`;
+    prompt.style.minHeight = `${view + h - pad}px`;
+  }
+
   function render(t) {
+    if (view) {
+      const y = stops.reduce((from, [at, to]) => from + (to - from) * ease((t - at + 0.3) / 0.35), 0);
+      talk.scrollTop = y;
+      talk.classList.toggle("defile", y > 0);
+      foot.style.opacity = t < FIRST ? 0 : 1;
+    } else { talk.classList.remove("defile"); foot.style.opacity = 1; }
     const body = lines.filter((l) => l !== added);
     body.forEach((l, i) => write(l, ((t - CODE) / WRITE) * body.length - i));
     write(added, (t - FIX) / FIXED);
@@ -72,8 +103,9 @@
     const done = t >= CLICK, ready = t >= P0;
     input.style.opacity = ready || t < FIRST ? 0 : 1;
     // Le champ de saisie suit la conversation : il occupe la place du prochain message
-    const next = t < VERIF ? answers[1] : t < B.sent ? asks[1] : t < ANSWER[2] ? answers[2] : input;
-    input.style.transform = `translateY(${next.offsetTop - input.offsetTop}px)`;
+    const at = t + (view ? 0.3 : 0); // part en même temps que le défilement
+    const next = at < VERIF ? answers[1] : at < B.sent ? asks[1] : at < ANSWER[2] ? answers[2] : input;
+    input.style.transform = `translateY(${Math.min(0, next.offsetTop - talk.scrollTop - input.offsetTop)}px)`;
     valid.style.opacity = ready ? 1 : 0;
     valid.classList.toggle("ready", ready && !done);
     valid.classList.toggle("done", done);
@@ -106,8 +138,12 @@
   const play = () => { if (playing()) return; if (t >= END) t = 0; last = performance.now(); raf = requestAnimationFrame(tick); text(); };
   const pause = () => { cancelAnimationFrame(raf); raf = 0; text(); };
   btn.addEventListener("click", () => (playing() ? pause() : play()));
-  reduce.addEventListener("change", () => { if (reduce.matches) { pause(); t = END; render(t); text(); } });
+  reduce.addEventListener("change", () => { measure(); if (reduce.matches) { pause(); t = END; } render(t); text(); });
+  let width = 0;
+  new ResizeObserver(() => { if (root.offsetWidth !== width) { width = root.offsetWidth; measure(); render(t); } }).observe(root);
+  document.fonts.ready.then(() => { measure(); render(t); });
 
+  measure();
   if (reduce.matches) { t = END; render(t); text(); }
   else {
     render(0); text();
