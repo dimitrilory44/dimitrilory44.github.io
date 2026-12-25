@@ -113,14 +113,18 @@ html[data-mode="dev"] body::before {
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.8rem; }
 .seek { margin: 1.3rem 0 0; max-width: 34rem; font-size: 0.95rem; color: var(--muted); }
 .seek strong { color: var(--ink); font-weight: 600; }
-/* Une colonne : les boutons, puis la scène IA, remontent juste après le nom et le métier */
+.seek-langues { display: none; }
+/* Une colonne : la recherche en version courte, les boutons, puis la scène IA, remontent juste après le nom et le métier */
 @media (max-width: 860px) {
   .hero-text { display: contents; }
-  .hero-text > * { order: 2; }
-  .hero-text > .pill, .hero-text > h1, .hero-text > .role, .hero-text > .hero-actions { order: 0; }
-  .hero-actions { margin-top: 1.2rem; }
+  .hero-text > * { order: 3; }
+  .hero-text > .pill, .hero-text > h1, .hero-text > .role, .hero-text > .seek { order: 0; }
+  .hero-text > .hero-actions { order: 1; margin-top: 1.2rem; }
   .hero-text > .pill { justify-self: start; }
-  .ai-scene { order: 1; margin: 1.4rem 0 1.6rem; }
+  .ai-scene { order: 2; margin: 1.4rem 0 1.6rem; }
+  .seek { margin: 0; font-size: 1.05rem; text-wrap: balance; }
+  .seek-large { display: none; }
+  .seek-langues { display: block; margin: 0.9rem 0 0; font-size: 0.95rem; color: var(--muted); }
 }
 /* Téléphone : les deux boutons utiles sur une seule ligne, le parcours reste accessible par le menu */
 @media (max-width: 520px) { .hero-actions .btn-parcours { display: none; } }
@@ -396,7 +400,7 @@ html.is-loading body { overflow: hidden; }
 .sk-card { min-height: 32rem; border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; display: grid; align-content: start; gap: 1.1rem; background: var(--surface); }
 .sk-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 3rem; }
 .sk-stats .sk { height: 5.2rem; border-radius: var(--radius); }
-@media (max-width: 860px) { .sk-hero { padding-block: 2.5rem 0; } .sk-col .sk-line { display: none; } .sk-card { margin-top: 1.2rem; } }
+@media (max-width: 860px) { .sk-hero { padding-block: 2.5rem 0; } .sk-card { margin-top: 1.2rem; } }
 @media (max-width: 760px) { .sk-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 2rem; } }
 
 /* Apparition des blocs au défilement (seulement ceux hors écran au chargement) */
