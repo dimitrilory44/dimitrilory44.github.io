@@ -107,6 +107,11 @@
   .ai-file { padding: 0.7rem 0.9rem 0; gap: 0.5rem; font-size: min(0.8rem, 3.1vw); letter-spacing: -0.01em; }
   .ai-code { padding-inline: 0.9rem; line-height: 1.6; }
 }
+/* Une colonne (scene.js) : la conversation défile dans une zone à la hauteur de la première demande, sans vide dessous */
+.compact .ai-talk { overflow: hidden; align-content: start; }
+.compact .ai-talk.defile { -webkit-mask-image: linear-gradient(transparent, #000 0.8rem); mask-image: linear-gradient(transparent, #000 0.8rem); }
+.compact .ai-foot { isolation: isolate; background: var(--fond); }
+.compact .ai-prompt.envoye { font-weight: inherit; }
 @media (max-width: 350px) { .ai-steps li { font-size: 0.75rem; } }
 
 :root[data-theme="dark"] .ai-scene {

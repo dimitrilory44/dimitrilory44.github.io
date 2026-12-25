@@ -9,6 +9,8 @@ const job = (company) => () => [...document.querySelectorAll(".job")].find((j) =
 const one = (selector) => () => document.querySelector(selector);
 const SOURCES = {
   profil: { label: "Poste recherché", find: one(".seek") },
+  // Sur une colonne, les langues ont leur propre carte ; sinon elles sont dans la phrase de l'accueil
+  langues: { label: "Langues", find: () => { const card = document.querySelector(".skill-langues"); return card.offsetParent ? card : document.querySelector(".seek"); } },
   competences: { label: "Compétences", find: one("#competences .skills") },
   kereis: { label: "Kereis", find: job("Kereis") },
   taskmanager: { label: "Task Manager", find: one("#projet-taskmanager") },
@@ -84,9 +86,12 @@ const TOPICS = [
     text: "Son projet du moment est Streaming Explorer : une application Angular 21 qui trouve des films et séries selon vos abonnements. Un backend Spring Boot et une recherche en langage naturel par IA sont prévus. Côté Java, Task Manager est une API REST sécurisée en Java 21 et Spring Boot. Il prépare aussi la version IA de cet assistant.",
     sources: ["streaming", "taskmanager", "assistant"], actions: [{ label: "Voir ses projets sur GitHub", href: "https://github.com/dimitrilory44" }] },
   { match: /\bjava\b|spring|backend|back-end/g, ...JAVA_REPLY },
-  { match: /nantes|\bou\b.*(travailler|habite|\bbase\b)|localis|teletravail|hybride|remote|langue|anglais/g,
-    text: "Dimitri est à Nantes et cherche en hybride, à Nantes et alentours. Il parle français et a un anglais technique.",
+  { match: /nantes|\bou\b.*(travailler|habite|\bbase\b)|localis|teletravail|hybride|remote/g,
+    text: "Dimitri est à Nantes et cherche en hybride, à Nantes et alentours.",
     sources: ["profil"] },
+  { match: /langue|anglais|francais/g,
+    text: "Dimitri parle français et a un anglais technique.",
+    sources: ["langues"] },
   { match: /contact|joindre|appeler|telephone|mail|\bcv\b|linkedin/g,
     text: "Vous pouvez le joindre par e-mail, par téléphone ou sur LinkedIn. Il répond rapidement.",
     sources: ["contact"], actions: [CONTACT_ACTION, CV_ACTION] },

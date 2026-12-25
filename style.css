@@ -113,7 +113,6 @@ html[data-mode="dev"] body::before {
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.8rem; }
 .seek { margin: 1.3rem 0 0; max-width: 34rem; font-size: 0.95rem; color: var(--muted); }
 .seek strong { color: var(--ink); font-weight: 600; }
-.seek-langues { display: none; }
 /* Une colonne : la recherche en version courte, les boutons, puis la scène IA, remontent juste après le nom et le métier */
 @media (max-width: 860px) {
   .hero-text { display: contents; }
@@ -121,10 +120,9 @@ html[data-mode="dev"] body::before {
   .hero-text > .pill, .hero-text > h1, .hero-text > .role, .hero-text > .seek { order: 0; }
   .hero-text > .hero-actions { order: 1; margin-top: 1.2rem; }
   .hero-text > .pill { justify-self: start; }
-  .ai-scene { order: 2; margin: 1.4rem 0 1.6rem; }
+  .ai-scene { order: 2; margin: 1.4rem 0 1.1rem; }
   .seek { margin: 0; font-size: 1.05rem; text-wrap: balance; }
   .seek-large { display: none; }
-  .seek-langues { display: block; margin: 0.9rem 0 0; font-size: 0.95rem; color: var(--muted); }
 }
 /* Téléphone : les deux boutons utiles sur une seule ligne, le parcours reste accessible par le menu */
 @media (max-width: 520px) { .hero-actions .btn-parcours { display: none; } }
@@ -169,6 +167,8 @@ h3 { font-family: var(--font-display); font-size: 1.2rem; letter-spacing: -0.01e
 @media (max-width: 960px) { .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .skills { grid-template-columns: 1fr; } }
 .skill-group { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem; display: grid; gap: 0.9rem; align-content: start; }
+.skill-langues { display: none; }
+@media (max-width: 860px) { .skill-langues { display: grid; grid-column: 1 / -1; } }
 .skill-group h3 { font-size: 1.05rem; display: flex; align-items: center; gap: 0.6rem; }
 .sg-icon { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 8px; background: var(--accent-soft); color: var(--accent); flex-shrink: 0; }
 .sg-icon svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
