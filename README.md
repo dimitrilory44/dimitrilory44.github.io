@@ -28,7 +28,7 @@ La seule ressource externe est Google Fonts, avec des polices de repli système.
 ## Fonctionnalités
 
 - **Bascule de mode** avec transition animée et lien partageable (`#dev`)
-- **Scène IA dans l'en-tête** : un échange de démonstration avec un agent (Dimitri code, l'agent relit et signale un oubli, Dimitri choisit la correction et valide), avec pause et relecture ; rien n'est envoyé à un modèle
+- **Scène IA dans l'en-tête** : un échange de démonstration avec un agent (Dimitri cadre avec un prompt complet, l'agent code, Dimitri vérifie, repère une règle oubliée et tranche), avec pause et relecture ; rien n'est envoyé à un modèle
 - **Squelette de chargement** affiché pendant le chargement de la page
 - **Apparition progressive des blocs** au défilement (`IntersectionObserver`), sans jamais masquer ce qui est déjà visible à l'ouverture
 - **Intitulé de poste écrit comme du code** à l'ouverture, en deux temps (le métier, puis la formation), sans décalage de la mise en page

@@ -33,13 +33,13 @@
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
   <!-- ?v= : numéro à augmenter partout à chaque mise en ligne qui touche un .css ou un .js, pour que le navigateur ne mélange pas anciens et nouveaux fichiers -->
-  <link rel="stylesheet" href="style.css?v=18">
-  <link rel="stylesheet" href="barre.css?v=18">
-  <link rel="stylesheet" href="fond.css?v=18">
-  <link rel="stylesheet" href="scene.css?v=18">
-  <link rel="stylesheet" href="dev.css?v=18">
-  <link rel="stylesheet" href="assistant.css?v=18">
-  <link rel="stylesheet" href="bulles.css?v=18">
+  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="barre.css?v=19">
+  <link rel="stylesheet" href="fond.css?v=19">
+  <link rel="stylesheet" href="scene.css?v=19">
+  <link rel="stylesheet" href="dev.css?v=19">
+  <link rel="stylesheet" href="assistant.css?v=19">
+  <link rel="stylesheet" href="bulles.css?v=19">
 </head>
 
 <body>
@@ -165,16 +165,17 @@
         </div>
 
         <aside class="ai-scene" aria-label="Ma façon de travailler avec l'IA" data-speed="-0.06">
-          <p class="sr-only">Démonstration : Dimitri écrit un calcul de loyer en Java et demande son avis à un agent IA. L'agent repère un
-            contrat sans durée et propose un loyer à zéro. Dimitri refuse cette solution, corrige son code à sa façon, l'agent vérifie, puis Dimitri valide.</p>
+          <p class="sr-only">Démonstration : Dimitri écrit à un agent IA une demande complète, avec le contexte, le besoin (calculer un loyer
+            mensuel), les règles et le résultat attendu. L'agent écrit le code Java et ses tests. Dimitri relit le code, le teste et trouve
+            une règle oubliée : un contrat sans durée est accepté. L'agent corrige, puis Dimitri valide.</p>
           <div class="ai-stage" aria-hidden="true">
             <ol class="ai-steps">
-              <li class="me on">Dimitri code</li>
-              <li class="ai on">L'IA vérifie</li>
+              <li class="me on">Dimitri cadre</li>
+              <li class="ai on">L'IA code</li>
               <li class="me on">Dimitri tranche</li>
             </ol>
             <div class="ai-src">
-              <div class="ai-file">LoyerService.java<span>écrit par Dimitri</span></div>
+              <div class="ai-file">LoyerService.java<span><b class="ia">écrit par l'IA</b><b class="relu">, vérifié par Dimitri</b></span></div>
               <div class="ai-code">
                 <span class="ai-ln"><i class="k">public</i> <i class="t">BigDecimal</i> loyer(<i class="t">Contrat</i> contrat) {</span>
                 <span class="ai-ln ai-ajout">  <i class="k">if</i> (contrat.mois() &lt;= <i class="n">0</i>) <i class="k">throw</i> sansDuree();</span>
@@ -182,17 +183,33 @@
               </div>
             </div>
             <div class="ai-talk">
-              <p class="ai-ask">J'ai écrit le calcul du loyer. Tu vois un problème ?</p>
+              <div class="ai-demande">
+                <p class="ai-ask"><b>Contexte</b><b>Besoin</b><b>Règles</b><b>Résultat attendu</b></p>
+                <div class="ai-prompt">
+                  <p><b>Contexte</b> <span>Une application de gestion de contrats, en Java 21 et Spring Boot.</span></p>
+                  <p><b>Besoin</b> <span>Calculer le loyer mensuel : le montant réparti sur la durée du contrat.</span></p>
+                  <p><b>Règles</b> <span>Arrondir au centime. Refuser un contrat sans durée.</span></p>
+                  <p><b>Résultat attendu</b> <span>Le code et ses tests, sans toucher au reste.</span></p>
+                  <span class="ai-send"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
+                </div>
+              </div>
               <div class="ai-ans">
-                <p class="ai-says"><em>Agent IA</em><span>J'ai relu ton code :</span></p>
+                <p class="ai-says"><em>Agent IA</em><span>Voici le code et ses tests :</span></p>
                 <ul>
                   <li class="ok"><span class="ai-ck"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><b>Le loyer est bien réparti sur la durée</b></li>
-                  <li class="alerte ok"><span class="ai-ck"><svg viewBox="0 0 24 24"><path d="M12 6v7M12 17.5v.01"/></svg></span><b>Un contrat sans durée passe. Je mettrais un loyer à zéro.</b></li>
+                  <li class="ok"><span class="ai-ck"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><b>Le montant est arrondi au centime</b></li>
                 </ul>
               </div>
-              <p class="ai-ask">Bien vu, mais zéro cacherait l'erreur. Je préfère refuser ce contrat.</p>
+              <div class="ai-ans ai-verif">
+                <p class="ai-says"><em>Dimitri</em><span>Je vérifie :</span></p>
+                <ul>
+                  <li class="ok"><span class="ai-ck"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><b>Le code est relu</b></li>
+                  <li class="ko ok"><span class="ai-ck"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></span><b>Un contrat sans durée est accepté</b></li>
+                </ul>
+              </div>
+              <p class="ai-ask">Ma règle n'est pas respectée : un contrat sans durée doit être refusé.</p>
               <div class="ai-ans">
-                <p class="ai-says"><em>Agent IA</em><span>D'accord, c'est plus sûr. J'ai vérifié :</span></p>
+                <p class="ai-says"><em>Agent IA</em><span>Corrigé, avec un test en plus :</span></p>
                 <ul>
                   <li class="ok"><span class="ai-ck"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><b>Un contrat sans durée est refusé</b></li>
                 </ul>
@@ -200,7 +217,7 @@
             </div>
             <div class="ai-foot">
               <div class="ai-input"><span class="ai-typed"></span><i class="ai-bar"></i><span class="ai-hint">Demander à l'agent IA</span><span class="ai-send"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></div>
-              <div class="ai-valid done"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg><span>Décidé et validé par Dimitri</span></div>
+              <div class="ai-valid done"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg><span>Vérifié et validé par Dimitri</span></div>
             </div>
             <span class="ai-pointer"><svg viewBox="0 0 24 24"><path d="M4 2.5 20 11l-7 2-3.2 6.8Z"/></svg><em>Dimitri</em></span>
           </div>
@@ -866,15 +883,15 @@
     </button>
   </div>
   <div class="mode-flash" aria-hidden="true"></div>
-  <script src="assistant.js?v=18"></script>
-  <script src="dev.js?v=18"></script>
-  <script src="formes.js?v=18"></script>
-  <script src="script.js?v=18"></script>
-  <script src="titre.js?v=18"></script>
-  <script src="fond.js?v=18"></script>
-  <script src="scene.js?v=18"></script>
-  <script src="barre.js?v=18"></script>
-  <script src="bulles.js?v=18"></script>
+  <script src="assistant.js?v=19"></script>
+  <script src="dev.js?v=19"></script>
+  <script src="formes.js?v=19"></script>
+  <script src="script.js?v=19"></script>
+  <script src="titre.js?v=19"></script>
+  <script src="fond.js?v=19"></script>
+  <script src="scene.js?v=19"></script>
+  <script src="barre.js?v=19"></script>
+  <script src="bulles.js?v=19"></script>
 </body>
 
 </html>
