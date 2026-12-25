@@ -45,7 +45,7 @@
   function measure() {
     const compact = narrow.matches && !reduce.matches;
     root.classList.toggle("compact", compact);
-    talk.style.height = talk.style.paddingBottom = foot.style.marginTop = foot.style.minHeight = ""; view = 0; stops = [];
+    talk.style.height = talk.style.paddingBottom = foot.style.marginTop = foot.style.minHeight = prompt.style.minHeight = ""; view = 0; stops = [];
     if (!compact) { talk.scrollTop = 0; return; }
     const top = talk.offsetTop, pad = parseFloat(getComputedStyle(talk).paddingTop);
     // Pied à la hauteur du message le plus long, une fois tapé en entier
@@ -60,6 +60,7 @@
     talk.style.height = `${view + h}px`;
     talk.style.paddingBottom = `${h}px`;
     foot.style.marginTop = `${-h}px`;
+    prompt.style.minHeight = `${view + h - pad}px`;
   }
 
   function render(t) {

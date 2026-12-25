@@ -111,6 +111,7 @@
 .compact .ai-talk { overflow: hidden; align-content: start; }
 .compact .ai-talk.defile { -webkit-mask-image: linear-gradient(transparent, #000 0.8rem); mask-image: linear-gradient(transparent, #000 0.8rem); }
 .compact .ai-foot { isolation: isolate; background: var(--fond); }
+.compact .ai-prompt { align-content: space-between; }
 .compact .ai-prompt.envoye { font-weight: inherit; }
 @media (max-width: 350px) { .ai-steps li { font-size: 0.75rem; } }
 

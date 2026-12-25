@@ -120,8 +120,9 @@ html[data-mode="dev"] body::before {
   .hero-text > .pill, .hero-text > h1, .hero-text > .role, .hero-text > .seek { order: 0; }
   .hero-text > .hero-actions { order: 1; margin-top: 1.2rem; }
   .hero-text > .pill { justify-self: start; }
-  .ai-scene { order: 2; margin: 1.4rem 0 1.1rem; }
-  .seek { margin: 0; font-size: 1.05rem; text-wrap: balance; }
+  .ai-scene { order: 2; margin: 1.1rem 0 0.6rem; } /* même distance visible en haut et en bas, l'interligne du texte compris */
+  /* Taille liée à la largeur : la première ligne va jusqu'au bord droit de la scène, la phrase tient sur deux lignes */
+  .seek { margin: 0; max-width: none; font-size: clamp(0.95rem, (100vw - 2rem) * 0.0462, 1.15rem); }
   .seek-large { display: none; }
 }
 /* Téléphone : les deux boutons utiles sur une seule ligne, le parcours reste accessible par le menu */
