@@ -33,13 +33,13 @@
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
   <!-- ?v= : numéro à augmenter partout à chaque mise en ligne qui touche un .css ou un .js, pour que le navigateur ne mélange pas anciens et nouveaux fichiers -->
-  <link rel="stylesheet" href="style.css?v=17">
-  <link rel="stylesheet" href="barre.css?v=17">
-  <link rel="stylesheet" href="fond.css?v=17">
-  <link rel="stylesheet" href="scene.css?v=17">
-  <link rel="stylesheet" href="dev.css?v=17">
-  <link rel="stylesheet" href="assistant.css?v=17">
-  <link rel="stylesheet" href="bulles.css?v=17">
+  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="barre.css?v=18">
+  <link rel="stylesheet" href="fond.css?v=18">
+  <link rel="stylesheet" href="scene.css?v=18">
+  <link rel="stylesheet" href="dev.css?v=18">
+  <link rel="stylesheet" href="assistant.css?v=18">
+  <link rel="stylesheet" href="bulles.css?v=18">
 </head>
 
 <body>
@@ -165,34 +165,34 @@
         </div>
 
         <aside class="ai-scene" aria-label="Ma façon de travailler avec l'IA" data-speed="-0.06">
-          <p class="sr-only">Démonstration : Dimitri demande à un agent IA de tester son code Java. L'agent propose deux
-            tests, Dimitri repère un cas oublié, l'agent l'ajoute, puis Dimitri valide.</p>
+          <p class="sr-only">Démonstration : Dimitri écrit un calcul de loyer en Java et demande son avis à un agent IA. L'agent repère un
+            contrat sans durée et propose un loyer à zéro. Dimitri refuse cette solution, corrige son code à sa façon, l'agent vérifie, puis Dimitri valide.</p>
           <div class="ai-stage" aria-hidden="true">
             <ol class="ai-steps">
-              <li class="me on">Dimitri demande</li>
-              <li class="ai on">L'IA propose</li>
-              <li class="me on">Dimitri décide</li>
+              <li class="me on">Dimitri code</li>
+              <li class="ai on">L'IA vérifie</li>
+              <li class="me on">Dimitri tranche</li>
             </ol>
             <div class="ai-src">
               <div class="ai-file">LoyerService.java<span>écrit par Dimitri</span></div>
               <div class="ai-code">
                 <span class="ai-ln"><i class="k">public</i> <i class="t">BigDecimal</i> loyer(<i class="t">Contrat</i> contrat) {</span>
-                <span class="ai-ln">  <i class="k">int</i> mois = contrat.mois();</span>
-                <span class="ai-ln">  <i class="k">if</i> (mois &lt;= <i class="n">0</i>) {</span>
+                <span class="ai-ln ai-ajout">  <i class="k">if</i> (contrat.mois() &lt;= <i class="n">0</i>) <i class="k">throw</i> sansDuree();</span>
+                <span class="ai-ln">  <i class="k">return</i> repartirParMois(contrat);</span>
               </div>
             </div>
             <div class="ai-talk">
-              <p class="ai-ask">Propose des tests pour ce calcul de loyer.</p>
+              <p class="ai-ask">J'ai écrit le calcul du loyer. Tu vois un problème ?</p>
               <div class="ai-ans">
-                <p class="ai-says"><em>Agent IA</em><span>Voici deux tests :</span></p>
+                <p class="ai-says"><em>Agent IA</em><span>J'ai relu ton code :</span></p>
                 <ul>
                   <li class="ok"><span class="ai-ck"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><b>Le loyer est bien réparti sur la durée</b></li>
-                  <li class="ok"><span class="ai-ck"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><b>Le montant est arrondi au centime</b></li>
+                  <li class="alerte ok"><span class="ai-ck"><svg viewBox="0 0 24 24"><path d="M12 6v7M12 17.5v.01"/></svg></span><b>Un contrat sans durée passe. Je mettrais un loyer à zéro.</b></li>
                 </ul>
               </div>
-              <p class="ai-ask">Il manque un cas : le contrat sans durée.</p>
+              <p class="ai-ask">Bien vu, mais zéro cacherait l'erreur. Je préfère refuser ce contrat.</p>
               <div class="ai-ans">
-                <p class="ai-says"><em>Agent IA</em><span>Bien vu, je l'ajoute :</span></p>
+                <p class="ai-says"><em>Agent IA</em><span>D'accord, c'est plus sûr. J'ai vérifié :</span></p>
                 <ul>
                   <li class="ok"><span class="ai-ck"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><b>Un contrat sans durée est refusé</b></li>
                 </ul>
@@ -200,11 +200,11 @@
             </div>
             <div class="ai-foot">
               <div class="ai-input"><span class="ai-typed"></span><i class="ai-bar"></i><span class="ai-hint">Demander à l'agent IA</span><span class="ai-send"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></div>
-              <div class="ai-valid done"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg><span>Relu et validé par Dimitri</span></div>
+              <div class="ai-valid done"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg><span>Décidé et validé par Dimitri</span></div>
             </div>
             <span class="ai-pointer"><svg viewBox="0 0 24 24"><path d="M4 2.5 20 11l-7 2-3.2 6.8Z"/></svg><em>Dimitri</em></span>
           </div>
-          <button class="ai-ctrl" type="button">Rejouer</button>
+          <div class="ai-bas"><button class="ai-ctrl" type="button">Rejouer</button><span>Exemple de démonstration</span></div>
         </aside>
       </div>
 
@@ -866,15 +866,15 @@
     </button>
   </div>
   <div class="mode-flash" aria-hidden="true"></div>
-  <script src="assistant.js?v=17"></script>
-  <script src="dev.js?v=17"></script>
-  <script src="formes.js?v=17"></script>
-  <script src="script.js?v=17"></script>
-  <script src="titre.js?v=17"></script>
-  <script src="fond.js?v=17"></script>
-  <script src="scene.js?v=17"></script>
-  <script src="barre.js?v=17"></script>
-  <script src="bulles.js?v=17"></script>
+  <script src="assistant.js?v=18"></script>
+  <script src="dev.js?v=18"></script>
+  <script src="formes.js?v=18"></script>
+  <script src="script.js?v=18"></script>
+  <script src="titre.js?v=18"></script>
+  <script src="fond.js?v=18"></script>
+  <script src="scene.js?v=18"></script>
+  <script src="barre.js?v=18"></script>
+  <script src="bulles.js?v=18"></script>
 </body>
 
 </html>

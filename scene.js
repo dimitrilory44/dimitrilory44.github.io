@@ -6,12 +6,18 @@
   const scene = $(".ai-stage"), pointer = $(".ai-pointer"), btn = $(".ai-ctrl"), steps = $$(".ai-steps li");
   const asks = $$(".ai-ask"), answers = $$(".ai-ans"), checks = $$(".ai-ans li");
   const input = $(".ai-input"), typed = $(".ai-typed"), bar = $(".ai-bar"), hint = $(".ai-hint"), send = $(".ai-send");
-  const valid = $(".ai-valid"), label = $(".ai-valid span");
+  const valid = $(".ai-valid"), label = $(".ai-valid span"), verdict = label.textContent;
+  const lines = $$(".ai-ln"), added = $(".ai-ajout"), author = $(".ai-file span");
   const CPS = 34;
   // Deux messages de Dimitri : début de frappe, fin de frappe, envoi
   const say = (start, el) => { const type = start + el.textContent.length / CPS; return { start, type, sent: type + 0.35, text: el.textContent }; };
-  const A = say(0.6, asks[0]), B = say(A.sent + 3.8, asks[1]);
-  const ANSWER = [A.sent + 0.5, B.sent + 0.5];
+  // Dimitri écrit son code avant de demander un avis
+  const CODE = 0.4, WRITE = 1.6;
+  const A = say(CODE + WRITE + 0.6, asks[0]);
+  const FIRST = A.sent + 0.5;
+  const B = say(FIRST + 3.8, asks[1]);
+  const FIX = B.sent + 0.4, FIXED = 1.1; // Dimitri ajoute une ligne après la remarque de l'agent
+  const ANSWER = [FIRST, FIX + FIXED + 0.2];
   const SHOW = [ANSWER[0] + 0.4, ANSWER[0] + 0.8, ANSWER[1] + 0.4];
   const PASS = [ANSWER[0] + 1.5, ANSWER[0] + 1.8, ANSWER[1] + 1.1];
   const P0 = PASS[2] + 0.6, CLICK = P0 + 1.3, END = CLICK + 0.8;
@@ -19,7 +25,17 @@
   const ease = (x) => (x = Math.min(1, Math.max(0, x)), x * x * (3 - 2 * x));
   const show = (el, on) => { el.style.opacity = on ? 1 : 0; el.style.transform = on ? "none" : "translateY(8px)"; };
 
+  // Écrit une ligne de gauche à droite
+  const write = (el, x) => { el.style.clipPath = x >= 1 ? "none" : `inset(0 ${100 - Math.max(0, x) * 100}% 0 0)`; };
+
   function render(t) {
+    const body = lines.filter((l) => l !== added);
+    body.forEach((l, i) => write(l, ((t - CODE) / WRITE) * body.length - i));
+    write(added, (t - FIX) / FIXED);
+    // La suite du code se décale pour laisser la place à la ligne ajoutée
+    body[1].style.transform = `translateY(${-(1 - ease((t - FIX + 0.25) / 0.25)) * added.offsetHeight}px)`;
+    author.style.opacity = t >= CODE ? 1 : 0;
+
     const m = t < A.sent ? A : t >= B.start && t < B.sent ? B : null;
     const text = m ? m.text.slice(0, Math.max(0, Math.floor((t - m.start) * CPS))) : "";
     typed.textContent = text;
@@ -39,7 +55,7 @@
     valid.style.opacity = ready ? 1 : 0;
     valid.classList.toggle("ready", ready && !done);
     valid.classList.toggle("done", done);
-    label.textContent = done ? "Relu et validé par Dimitri" : "Valider les tests";
+    label.textContent = done ? verdict : "Valider le code";
 
     // Le pointeur de Dimitri descend du dernier test vers le bouton
     const box = scene.getBoundingClientRect(), r = checks[2].getBoundingClientRect(), v = valid.getBoundingClientRect();
