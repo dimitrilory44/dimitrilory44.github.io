@@ -34,8 +34,13 @@
 .ai-ck svg { width: 0.95rem; height: 0.95rem; }
 .ai-ans .ok .ai-ck { border: 2px solid var(--me); background: var(--me); color: var(--me-ink); }
 
-.ai-ans .alerte .ai-ck { border-color: var(--ai-texte); }
-.ai-ans .alerte.ok .ai-ck { border: 0; background: var(--ai); color: #0c1a15; }
+.ai-file b { font-weight: inherit; }
+.ai-file .ia { color: var(--ai-texte); }
+/* Vérification de Dimitri : à droite et en vert, comme ses messages */
+.ai-ans.ai-verif { justify-self: end; min-width: 72%; background: none; border: 1.5px solid var(--me); border-radius: 14px 14px 4px 14px; }
+.ai-verif .ai-says em { background: var(--me); color: var(--me-ink); }
+.ai-verif .ai-ck { border-color: var(--me); }
+.ai-ans .ko.ok .ai-ck { border: 0; background: var(--nombre); color: var(--fond); }
 
 .ai-valid {
   min-height: 2.9rem; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
@@ -61,6 +66,24 @@
 .ai-ans ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
 .ai-ans li { display: flex; gap: 0.6rem; align-items: flex-start; transition: opacity 0.25s; }
 .ai-ans li b { font-size: 0.92rem; font-weight: 500; line-height: 1.4; }
+/* Première demande : repliée dans la mise en page, dépliée par-dessus la zone encore vide */
+.ai-demande { position: relative; display: grid; }
+.ai-demande .ai-ask { display: flex; flex-wrap: wrap; gap: 0.1rem 0; font-size: 0.88em; }
+.ai-demande .ai-ask b { font-weight: 600; }
+.ai-demande .ai-ask b:not(:last-child)::after { content: "·"; margin: 0 0.4em; }
+.ai-prompt {
+  position: absolute; z-index: 1; inset: 0 0 auto; opacity: 0; display: grid; gap: 0.5rem; padding: 0.8rem 3.2rem 0.8rem 0.95rem;
+  border: 1.5px solid var(--champ); border-radius: 14px 14px 4px 14px; background: var(--fond); transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+.ai-prompt p { margin: 0; }
+.ai-prompt b { display: block; font-size: 0.85em; font-weight: 700; color: var(--me); transition: color 0.25s; }
+.ai-prompt i { font-style: normal; }
+.ai-prompt .reste { visibility: hidden; }
+.ai-prompt .ai-send { top: auto; bottom: 0.5rem; }
+.ai-prompt.pret .ai-send { background: var(--me); color: var(--me-ink); }
+.ai-prompt.envoye { background: var(--me); border-color: var(--me); color: var(--me-ink); font-weight: 500; }
+.ai-prompt.envoye b { color: inherit; }
+.ai-prompt.envoye .ai-send { visibility: hidden; }
 .ai-foot { display: grid; padding: 1rem 1.2rem 0; }
 .ai-foot > * { grid-area: 1 / 1; }
 .ai-input { position: relative; opacity: 0; min-height: 2.9rem; padding: 0.4rem 3.2rem 0.4rem 0.95rem; display: flex; align-items: center; border: 1.5px solid var(--champ); border-radius: 10px; font-size: 0.92rem; line-height: 1.3; transition: opacity 0.2s, transform 0.3s ease; }
@@ -78,6 +101,7 @@
   .ai-input { font-size: 0.85rem; }
   .ai-ask { max-width: 100%; }
   .ai-bas { padding: 0 0.9rem 0 0; }
+  .ai-verif { min-width: 88%; }
   .ai-steps { padding-inline: 0.9rem; gap: 0; justify-content: space-between; }
   .ai-steps li { font-size: 0.82rem; }
   .ai-file { padding: 0.7rem 0.9rem 0; gap: 0.5rem; font-size: min(0.8rem, 3.1vw); letter-spacing: -0.01em; }
