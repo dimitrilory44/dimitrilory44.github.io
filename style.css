@@ -122,11 +122,12 @@ html[data-mode="dev"] body::before {
   .hero-text > .hero-actions { order: 1; margin-top: 1.2rem; }
   .hero-text > .pill { justify-self: start; }
   .ai-scene { order: 2; margin: 1.1rem 0 0.6rem; } /* même distance visible en haut et en bas, l'interligne du texte compris */
-  /* Taille liée à la largeur : la première ligne va jusqu'au bord droit de la scène, la phrase tient sur deux lignes */
-  .seek { margin: 0; max-width: none; font-size: clamp(0.83rem, (100vw - 2rem) * 0.0462, 1.15rem); }
+  /* Taille liée à la largeur : la phrase va jusqu'au bord droit de la scène et tient sur une ligne dès 360 px */
+  .seek { margin: 0; max-width: none; font-size: clamp(0.83rem, (100vw - 2rem) * 0.0405, 1.15rem); }
   .seek-large { display: none; }
   .seek-court { display: inline; }
 }
+@media (max-width: 350px) { .pill { font-size: 0.75rem; } }
 /* Téléphone : les deux boutons utiles sur une seule ligne, le parcours reste accessible par le menu */
 @media (max-width: 520px) { .hero-actions .btn-parcours { display: none; } }
 
