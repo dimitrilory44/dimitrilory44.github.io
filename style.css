@@ -91,11 +91,12 @@ html[data-mode="dev"] body::before {
 .hero-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.75rem; align-items: center; }
 @media (max-width: 860px) { .hero { padding-block: 2.5rem 2rem; } .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 0; } }
 @media (max-width: 460px) { .hero { padding-top: 1.6rem; } }
+/* Disponibilité à une date : gris et calendrier, car un point vert dirait « disponible maintenant » */
 .pill {
   display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; font-weight: 600;
-  padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+  padding: 0.35rem 0.8rem; border-radius: 999px; background: color-mix(in srgb, var(--ink) 9%, transparent); color: var(--muted);
 }
-.dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.pill svg { flex: none; width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .hero h1 {
   font-family: var(--font-display); font-weight: 700; letter-spacing: -0.035em;
   font-size: clamp(2.8rem, 6.6vw, 4.6rem); line-height: 1; margin: 1.1rem 0 0.4rem;
@@ -127,7 +128,7 @@ html[data-mode="dev"] body::before {
   .seek-large { display: none; }
   .seek-court { display: inline; }
 }
-@media (max-width: 350px) { .pill { font-size: 0.75rem; } }
+@media (max-width: 350px) { .pill { font-size: 0.75rem; gap: 0.35rem; padding-inline: 0.65rem; } .pill svg { width: 0.85rem; height: 0.85rem; } }
 /* Téléphone : les deux boutons utiles sur une seule ligne, le parcours reste accessible par le menu */
 @media (max-width: 520px) { .hero-actions .btn-parcours { display: none; } }
 
