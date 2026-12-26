@@ -253,7 +253,7 @@ const COMMANDS = {
     [`dossier   ${CONTACT.dossier}`, "out"],
   ],
   cv: () => {
-    window.open(CONTACT.cv, "_blank", "noopener");
+    window.open(lienPdf(CONTACT.cv), "_blank", "noopener");
     return [
       ["Ouverture de mon CV…", "ok"],
       [`→ ${CONTACT.cv}`, "out"],
