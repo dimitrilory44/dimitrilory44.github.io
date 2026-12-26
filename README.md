@@ -64,6 +64,7 @@ fond.css, fond.js     Fond vivant : grille de points, et ondes de la scène IA
 formes.js    Formes géométriques et remplissage du bloc contact
 titre.js     Intitulé de poste écrit comme du code
 script.js    Animations et bascule de mode
+maj.js       Recharge la page si une version plus récente est en ligne
 dev.css      Styles du mode développeur, isolés sous #dev
 assistant.js, assistant.css   Assistant (démo), sans appel à un modèle
 bulles.js, bulles.css   Bulles d'invitation de l'assistant et du mode développeur
@@ -90,7 +91,9 @@ puis ouvrir http://localhost:8000.
 
 ## Mettre en ligne
 
-Les adresses des fichiers `.css` et `.js` portent un numéro dans `index.html` (`style.css?v=17`). Il faut l'augmenter partout quand l'un d'eux change, sinon le navigateur d'un visiteur peut mélanger anciens et nouveaux fichiers pendant une dizaine de minutes.
+Les adresses des fichiers `.css`, `.js` et des PDF portent un numéro dans `index.html` (`style.css?v=27`). Il faut l'augmenter partout quand l'un d'eux change, sinon le navigateur d'un visiteur peut garder l'ancien fichier pendant une dizaine de minutes.
+
+La page elle-même se met à jour seule : `maj.js` la recharge si une version plus récente est en ligne.
 
 ## Contact
 

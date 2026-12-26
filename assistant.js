@@ -28,7 +28,7 @@ const SOURCES = {
 };
 
 const CONTACT_ACTION = { label: "Écrire à Dimitri", href: "mailto:lorydim44@gmail.com" };
-const CV_ACTION = { label: "Ouvrir le CV (PDF)", href: "cv/CV_Dimitri_Lory.pdf" };
+const CV_ACTION = { label: "Ouvrir le CV (PDF)", href: lienPdf("cv/CV_Dimitri_Lory.pdf") };
 
 const JAVA_REPLY = {
   text: "Il a plus de 5 ans d'expérience, de Java 8 à Java 21, surtout avec Spring Boot. Ses missions couvrent l'assurance, le leasing, la banque et les collectivités.",
