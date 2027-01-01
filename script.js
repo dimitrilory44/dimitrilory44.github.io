@@ -154,3 +154,20 @@ window.addEventListener("hashchange", () => {
   const mode = location.hash === "#dev" ? "dev" : "classic";
   if ((document.documentElement.dataset.mode || "classic") !== mode) setMode(mode, true, false);
 });
+
+// Légendes des projets IA au doigt, faute de survol : chacune glisse quelques secondes quand son image arrive
+// au milieu de l'écran, puis se retire ; toucher l'image la fait revenir
+if (window.matchMedia("(hover: none)").matches && "IntersectionObserver" in window) {
+  document.querySelectorAll(".mock-photo").forEach((figure) => {
+    let timer;
+    const show = (visible) => {
+      clearTimeout(timer);
+      figure.classList.toggle("legende-vue", visible);
+      if (visible) timer = setTimeout(show, 4000, false);
+    };
+    figure.classList.add("legende-auto");
+    figure.addEventListener("click", () => show(!figure.classList.contains("legende-vue")));
+    new IntersectionObserver((entries) => show(entries[entries.length - 1].isIntersecting), { rootMargin: "-45% 0px -45% 0px" })
+      .observe(figure);
+  });
+}
