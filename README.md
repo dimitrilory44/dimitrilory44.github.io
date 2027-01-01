@@ -31,6 +31,7 @@ La seule ressource externe est Google Fonts, avec des polices de repli système.
 - **Scène IA dans l'en-tête** : un échange de démonstration avec un agent (Dimitri cadre avec un prompt complet, l'agent code, Dimitri vérifie, repère une règle oubliée et tranche), avec pause et relecture ; rien n'est envoyé à un modèle
 - **Squelette de chargement** affiché pendant le chargement de la page
 - **Apparition progressive des blocs** au défilement (`IntersectionObserver`), sans jamais masquer ce qui est déjà visible à l'ouverture
+- **Légendes des projets IA** repliées derrière une icône : elles se déroulent au survol, au toucher ou au clavier
 - **Intitulé de poste écrit comme du code** à l'ouverture, en deux temps (le métier, puis la formation), sans décalage de la mise en page
 - **Nom dans la barre de navigation** affiché seulement quand le grand nom de l'en-tête a quitté l'écran
 - **Fond vivant** sur toute la page : une grille de points (`canvas`) qui réagit au curseur, aux réponses de la scène IA et à l'arrivée des sections ; rien n'est redessiné au repos
@@ -91,7 +92,7 @@ puis ouvrir http://localhost:8000.
 
 ## Mettre en ligne
 
-Les adresses des fichiers `.css`, `.js` et des PDF portent un numéro dans `index.html` (`style.css?v=28`). Il faut l'augmenter partout quand l'un d'eux change, sinon le navigateur d'un visiteur peut garder l'ancien fichier pendant une dizaine de minutes.
+Les adresses des fichiers `.css`, `.js` et des PDF portent un numéro dans `index.html` (`style.css?v=29`). Il faut l'augmenter partout quand l'un d'eux change, sinon le navigateur d'un visiteur peut garder l'ancien fichier pendant une dizaine de minutes.
 
 La page elle-même se met à jour seule : `maj.js` la recharge si une version plus récente est en ligne.
 
