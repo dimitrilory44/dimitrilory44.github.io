@@ -91,7 +91,7 @@ puis ouvrir http://localhost:8000.
 
 ## Mettre en ligne
 
-Les adresses des fichiers `.css`, `.js` et des PDF portent un numéro dans `index.html` (`style.css?v=27`). Il faut l'augmenter partout quand l'un d'eux change, sinon le navigateur d'un visiteur peut garder l'ancien fichier pendant une dizaine de minutes.
+Les adresses des fichiers `.css`, `.js` et des PDF portent un numéro dans `index.html` (`style.css?v=28`). Il faut l'augmenter partout quand l'un d'eux change, sinon le navigateur d'un visiteur peut garder l'ancien fichier pendant une dizaine de minutes.
 
 La page elle-même se met à jour seule : `maj.js` la recharge si une version plus récente est en ligne.
 

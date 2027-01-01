@@ -65,8 +65,10 @@ const PROJECTS = [
 const TRAINING = [
   { name: "segmentation-vetements", status: "DONE", stack: ["Python", "Hugging Face", "PyTorch", "pandas", "Jupyter"],
     description: "Isoler chaque vêtement d'une photo avec le modèle pré-entraîné SegFormer, exécuté en local et évalué sur 50 photos annotées. Code : github.com/dimitrilory44/P02-requeter-services-ia" },
+  { name: "prediction-consommation-energie", status: "DONE", stack: ["Python", "scikit-learn", "pandas", "Seaborn", "Jupyter"],
+    description: "Prédire la consommation annuelle d'énergie de bâtiments de Seattle : données nettoyées, trois modèles comparés, SVM réglé retenu (R² de 0,76 sur 303 bâtiments jamais vus). Code : github.com/dimitrilory44/P03-conso-energie-batiments" },
   { name: "suite-du-parcours", status: "PLANNED", stack: ["MLOps", "RAG", "Agent IA", "Fine-tuning"],
-    description: "Au programme jusqu'à l'été 2027 : machine learning, déploiement de modèles, MLOps, système RAG, agent IA et fine-tuning d'un LLM." },
+    description: "Au programme jusqu'à l'été 2027 : classification, déploiement de modèles, MLOps, système RAG, agent IA et fine-tuning d'un LLM." },
 ];
 
 const EDUCATION = [
