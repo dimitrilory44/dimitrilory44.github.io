@@ -155,19 +155,25 @@ window.addEventListener("hashchange", () => {
   if ((document.documentElement.dataset.mode || "classic") !== mode) setMode(mode, true, false);
 });
 
-// Légendes des projets IA au doigt, faute de survol : chacune glisse quelques secondes quand son image arrive
-// au milieu de l'écran, puis se retire ; toucher l'image la fait revenir
-if (window.matchMedia("(hover: none)").matches && "IntersectionObserver" in window) {
-  document.querySelectorAll(".mock-photo").forEach((figure) => {
-    let timer;
-    const show = (visible) => {
-      clearTimeout(timer);
-      figure.classList.toggle("legende-vue", visible);
-      if (visible) timer = setTimeout(show, 4000, false);
-    };
-    figure.classList.add("legende-auto");
-    figure.addEventListener("click", () => show(!figure.classList.contains("legende-vue")));
-    new IntersectionObserver((entries) => show(entries[entries.length - 1].isIntersecting), { rootMargin: "-45% 0px -45% 0px" })
-      .observe(figure);
-  });
-}
+// Légendes des projets IA : repliées derrière une icône. Le survol est géré en CSS ;
+// un toucher ou la touche Entrée ouvre et referme, Échap ou un toucher ailleurs referme
+document.querySelectorAll(".mock-photo figcaption").forEach((caption) => {
+  const text = document.createElement("span");
+  text.append(...caption.childNodes);
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "legende-icone";
+  button.setAttribute("aria-label", "Légende de l'image");
+  button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.5v.01"/></svg>';
+  const toggle = (open) => {
+    caption.classList.toggle("ouverte", open);
+    button.setAttribute("aria-expanded", String(open));
+  };
+  caption.append(button, text);
+  caption.classList.add("repliable");
+  toggle(false);
+  button.addEventListener("click", () => toggle(!caption.classList.contains("ouverte")));
+  caption.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") toggle(false); });
+  caption.addEventListener("keydown", (e) => { if (e.key === "Escape") toggle(false); });
+  document.addEventListener("pointerdown", (e) => { if (!caption.contains(e.target)) toggle(false); });
+});
